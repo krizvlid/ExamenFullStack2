@@ -18,15 +18,12 @@ export default function HomePage() {
           <p>Fragancias que hablan de ti antes de que digas una palabra. Encuentra esa nota que se siente como propia.</p>
           <span className="perfume-hero__footnote">ESENCIAS PARA TODOS LOS DÍAS, RECUERDOS PARA SIEMPRE.</span>
         </div>
-        <div className="perfume-hero__still-life" role="img" aria-label="Ilustración decorativa de un frasco de perfume">
-          <span className="perfume-hero__halo" />
-          <span className="perfume-bottle perfume-bottle--hero">
-            <span className="perfume-bottle__cap" />
-            <span className="perfume-bottle__neck" />
-            <span className="perfume-bottle__glass"><span className="perfume-bottle__label"><small>CASA</small><strong>NÉROLI</strong><small>EAU DE PARFUM</small></span></span>
-          </span>
-          <span className="perfume-hero__stem perfume-hero__stem--one" />
-          <span className="perfume-hero__stem perfume-hero__stem--two" />
+        <div className="perfume-hero__still-life">
+          <img
+            className="perfume-hero__image"
+            src="/Imagenes/hero-casa-neroli.jpeg"
+            alt="Frasco CASA NÉROLI Eau de Parfum sobre una superficie de piedra clara."
+          />
           <span className="perfume-hero__caption">01 / ESENCIA</span>
         </div>
       </section>

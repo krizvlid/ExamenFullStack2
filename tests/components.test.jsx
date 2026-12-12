@@ -1,9 +1,11 @@
+import { act } from "react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "../src/auth/AuthContext.jsx";
 import { ApiError, api, getSession, saveSession } from "../src/api.js";
 import { articles } from "../src/data/storefrontData.js";
 import AdminRoute from "../src/components/admin/AdminRoute.jsx";
 import { CartProvider } from "../src/components/cart/CartContext.jsx";
+import StoreNavbar from "../src/components/layout/StoreNavbar.jsx";
 import ProtectedRoute from "../src/components/cart/ProtectedRoute.jsx";
 import StoreLayout from "../src/components/layout/StoreLayout.jsx";
 import BlogDetailPage from "../src/pages/BlogDetailPage.jsx";
@@ -48,6 +50,7 @@ describe("notas olfativas de portada", () => {
     const container = await render(<MemoryRouter><HomePage /></MemoryRouter>);
     const cards = Array.from(container.querySelectorAll(".perfume-family"));
 
+    expect(container.querySelector(".perfume-hero__image").getAttribute("src")).toBe("/Imagenes/hero-casa-neroli.jpeg");
     expect(cards.length).toBe(3);
     expect(cards.map((card) => card.tagName)).toEqual(["ARTICLE", "ARTICLE", "ARTICLE"]);
     expect(cards.every((card) => card.querySelector("a") === null)).toBeTrue();
@@ -55,6 +58,30 @@ describe("notas olfativas de portada", () => {
     const catalogLinks = Array.from(container.querySelectorAll("a"))
       .filter((link) => ["/tienda/productos", "/tienda/categorias"].includes(link.getAttribute("href")));
     expect(catalogLinks).toEqual([]);
+  });
+});
+
+describe("acceso a categorías de perfumes", () => {
+  it("muestra accesos separados a Mujer, Hombre y Niño", async () => {
+    spyOn(window, "fetch").and.resolveTo(response(200, []));
+    const container = await render(
+      <MemoryRouter>
+        <AuthProvider>
+          <CartProvider><StoreNavbar /></CartProvider>
+        </AuthProvider>
+      </MemoryRouter>,
+    );
+    const toggle = container.querySelector('[aria-controls="store-navbar-perfumes"]');
+
+    expect(toggle).not.toBeNull();
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    await act(async () => toggle.click());
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(Array.from(container.querySelectorAll("#store-navbar-perfumes a")).map((link) => link.getAttribute("href"))).toEqual([
+      "/tienda/categoria/mujer",
+      "/tienda/categoria/hombre",
+      "/tienda/categoria/ninos",
+    ]);
   });
 });
 

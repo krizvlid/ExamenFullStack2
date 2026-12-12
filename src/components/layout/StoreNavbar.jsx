@@ -5,13 +5,17 @@ import { useAuth } from "../../auth/AuthContext.jsx";
 
 export default function StoreNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [perfumesOpen, setPerfumesOpen] = useState(false);
   const [error, setError] = useState("");
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { count } = useCart();
   const { session, user, signOut } = useAuth();
   const isHome = pathname === "/";
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setPerfumesOpen(false);
+  };
 
   async function handleSignOut() {
     setError("");
@@ -38,6 +42,22 @@ export default function StoreNavbar() {
       </button>
       <nav className={`store-navbar__links${menuOpen ? " is-open" : ""}`} aria-label="Navegación principal">
         {error && <p className="form-error" role="alert">{error}</p>}
+        <div className={`store-navbar__dropdown${perfumesOpen ? " is-open" : ""}`}>
+          <button
+            className="store-navbar__link store-navbar__dropdown-toggle"
+            type="button"
+            aria-expanded={perfumesOpen}
+            aria-controls="store-navbar-perfumes"
+            onClick={() => setPerfumesOpen((open) => !open)}
+          >
+            Perfumes
+          </button>
+          <div className="store-navbar__dropdown-menu" id="store-navbar-perfumes" hidden={!perfumesOpen}>
+            <Link to="/tienda/categoria/mujer" onClick={closeMenu}>Mujer</Link>
+            <Link to="/tienda/categoria/hombre" onClick={closeMenu}>Hombre</Link>
+            <Link to="/tienda/categoria/ninos" onClick={closeMenu}>Niño</Link>
+          </div>
+        </div>
         <Link to="/tienda/ofertas" onClick={closeMenu}>Ediciones Limitadas</Link>
         <Link to="/tienda/nosotros" onClick={closeMenu}>Hechas en casa</Link>
         <Link to="/tienda/blogs" onClick={closeMenu}>Blogs</Link>

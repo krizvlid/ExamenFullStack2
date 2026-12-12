@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link, Navigate, NavLink, useLocation, useNavigate } from "react-router-dom";
 import "../components/admin/admin.css";
-import { formatPrice, imageUrl, listRecords, useStoreData } from "../data/storefrontData.js";
+import { formatPrice, listRecords, useStoreData } from "../data/storefrontData.js";
 import { useAuth } from "../auth/AuthContext.jsx";
+import PerfumeArtwork from "../components/storefront/PerfumeArtwork.jsx";
 
 export default function CustomerProfilePage() {
   const { loading, error: dataError } = useStoreData(["ordenes"]);
@@ -55,7 +56,7 @@ export default function CustomerProfilePage() {
                     <td><strong>#{order.numero || order.id}</strong><div className="small text-secondary">{order.creadoEn ? new Date(order.creadoEn).toLocaleDateString("es-CL") : ""}</div></td>
                     <td><div className="customer-profile__products">{(order.items || []).map((item, index) => (
                       <div className="customer-profile__product" key={`${item.id}-${index}`}>
-                        {item.image && <img src={imageUrl(item.image)} alt="" />}
+                        <PerfumeArtwork name={item.name || item.nombre} variant={item.id} />
                         <span>{item.name || item.nombre}<small>Cant: {item.quantity || item.cantidad || 1}</small></span>
                       </div>
                     ))}</div></td>
@@ -82,7 +83,7 @@ export default function CustomerProfilePage() {
     <aside className="admin-sidebar">
       <Link className="admin-brand" to="/">
         <span className="admin-brand__mark">S</span>
-        <span>SAKE D. BINKS<small>Mi cuenta</small></span>
+        <span>CASA NÉROLI<small>Mi cuenta</small></span>
       </Link>
       <nav className="admin-nav" aria-label="Mi cuenta">
         <NavLink className={({ isActive }) => `admin-nav__link${isActive ? " is-active" : ""}`} to="/tienda/perfil" end><span aria-hidden="true">⌂</span>Dashboard</NavLink>

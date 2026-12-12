@@ -5,8 +5,17 @@ const PUBLIC_AUTH_PATHS = new Set([
   "/api/v1/auth/login",
   "/api/v1/auth/refresh",
 ]);
+const PUBLIC_API_REQUESTS = new Set([
+  "GET /api/v1/productos",
+  "GET /api/v1/categorias",
+  "POST /api/v1/contacto",
+]);
 
 let refreshRequest = null;
+
+function isPublicRequest(method, path) {
+  return PUBLIC_AUTH_PATHS.has(path) || PUBLIC_API_REQUESTS.has(`${method} ${path}`);
+}
 
 export class ApiError extends Error {
   constructor(message, status = 0, details = {}) {
@@ -106,8 +115,9 @@ async function refreshSession() {
 async function request(path, { method = "GET", body, headers = {}, retry = true } = {}) {
   const session = getSession();
   const requestHeaders = new Headers(headers);
+  const publicRequest = isPublicRequest(method, path);
   if (body !== undefined) requestHeaders.set("Content-Type", "application/json");
-  if (session?.accessToken) requestHeaders.set("Authorization", `Bearer ${session.accessToken}`);
+  if (session?.accessToken && !publicRequest) requestHeaders.set("Authorization", `Bearer ${session.accessToken}`);
 
   let response;
   try {
@@ -120,7 +130,7 @@ async function request(path, { method = "GET", body, headers = {}, retry = true 
     throw new ApiError("No se pudo conectar con el backend. Comprueba que esté ejecutándose y vuelve a intentar.");
   }
 
-  if (response.status === 401 && retry && session?.refreshToken && !PUBLIC_AUTH_PATHS.has(path)) {
+  if (response.status === 401 && retry && session?.refreshToken && !publicRequest) {
     try {
       await refreshSession();
       return request(path, { method, body, headers, retry: false });
@@ -132,7 +142,7 @@ async function request(path, { method = "GET", body, headers = {}, retry = true 
     }
   }
 
-  if (response.status === 401 && !retry && !PUBLIC_AUTH_PATHS.has(path)) {
+  if (response.status === 401 && !retry && !publicRequest) {
     clearSession();
     window.dispatchEvent(new CustomEvent("sake:session-expired"));
   }

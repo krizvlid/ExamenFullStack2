@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { articles, imageUrl } from "../data/storefrontData.js";
+import { articles } from "../data/storefrontData.js";
 
 export default function BlogDetailPage() {
   const { slug } = useParams();
@@ -14,8 +14,20 @@ export default function BlogDetailPage() {
       <article className="article">
         <span className="eyebrow">{article.category}</span>
         <h1>{article.title}</h1>
-        <img src={imageUrl(article.image)} alt={article.title} />
+        <p className="article-meta">
+          <time dateTime={article.publishedAt}>{article.publishedLabel}</time>
+          <span> · Fuente: {article.source}</span>
+        </p>
+        <figure className="article-image">
+          <img src={article.image} alt={article.imageAlt} />
+          <figcaption>
+            Imagen: <a href={article.sourceUrl} target="_blank" rel="noreferrer">{article.source}</a>
+          </figcaption>
+        </figure>
         <div className="article-body">{article.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+        <p className="article-source">
+          Fuente original: <a href={article.sourceUrl} target="_blank" rel="noreferrer">{article.source}</a>
+        </p>
         <Link className="text-link" to="/tienda/blogs">Volver a los Blogs</Link>
       </article>
     </section>

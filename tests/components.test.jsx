@@ -1,10 +1,15 @@
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "../src/auth/AuthContext.jsx";
 import { ApiError, api, getSession, saveSession } from "../src/api.js";
+import { articles } from "../src/data/storefrontData.js";
 import AdminRoute from "../src/components/admin/AdminRoute.jsx";
 import { CartProvider } from "../src/components/cart/CartContext.jsx";
 import ProtectedRoute from "../src/components/cart/ProtectedRoute.jsx";
+import StoreLayout from "../src/components/layout/StoreLayout.jsx";
+import BlogDetailPage from "../src/pages/BlogDetailPage.jsx";
+import BlogsPage from "../src/pages/BlogsPage.jsx";
 import CheckoutPage from "../src/pages/CheckoutPage.jsx";
+import HomePage from "../src/pages/HomePage.jsx";
 import LoginPage from "../src/pages/LoginPage.jsx";
 import { cleanUp, render, setFieldValue, submit } from "./testHelpers.js";
 
@@ -36,6 +41,54 @@ function withAuth(children, initialEntry = "/") {
     </MemoryRouter>
   );
 }
+
+describe("notas olfativas de portada", () => {
+  it("muestra las notas como contenido informativo, no como enlaces al catálogo", async () => {
+    spyOn(window, "fetch").and.resolveTo(response(200, []));
+    const container = await render(<MemoryRouter><HomePage /></MemoryRouter>);
+    const cards = Array.from(container.querySelectorAll(".perfume-family"));
+
+    expect(cards.length).toBe(3);
+    expect(cards.map((card) => card.tagName)).toEqual(["ARTICLE", "ARTICLE", "ARTICLE"]);
+    expect(cards.every((card) => card.querySelector("a") === null)).toBeTrue();
+    expect(container.textContent).not.toContain("Ver toda la colección");
+    const catalogLinks = Array.from(container.querySelectorAll("a"))
+      .filter((link) => ["/tienda/productos", "/tienda/categorias"].includes(link.getAttribute("href")));
+    expect(catalogLinks).toEqual([]);
+  });
+});
+
+describe("blogs de noticias de perfumería", () => {
+  it("enlaza cada noticia a su detalle interno y acredita a IFRA", async () => {
+    const container = await render(<MemoryRouter><BlogsPage /></MemoryRouter>);
+    const cards = Array.from(container.querySelectorAll(".blog-card"));
+
+    expect(cards.length).toBe(3);
+    cards.forEach((card, index) => {
+      expect(card.querySelector(".text-link").getAttribute("href")).toBe(`/tienda/blogs/${articles[index].id}`);
+      expect(card.querySelector("time").getAttribute("datetime")).toBe(articles[index].publishedAt);
+      expect(card.querySelector(".blog-card__visual img").getAttribute("src")).toBe(articles[index].image);
+      expect(card.querySelector(".blog-card__visual img").getAttribute("alt")).toBe(articles[index].imageAlt);
+      expect(card.querySelector(".blog-card__image-credit a").getAttribute("href")).toBe(articles[index].sourceUrl);
+    });
+    expect(articles.every((article) => article.source === "IFRA" && article.sourceUrl.startsWith("https://ifrafragrance.org/"))).toBeTrue();
+  });
+
+  it("muestra la cita de la fuente en el detalle interno de la noticia", async () => {
+    const article = articles[0];
+    const container = await render(
+      <MemoryRouter initialEntries={[`/tienda/blogs/${article.id}`]}>
+        <Routes><Route path="/tienda/blogs/:slug" element={<BlogDetailPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    expect(container.querySelector(".article h1").textContent).toBe(article.title);
+    expect(container.querySelector(".article-image img").getAttribute("src")).toBe(article.image);
+    expect(container.querySelector(".article-image img").getAttribute("alt")).toBe(article.imageAlt);
+    expect(container.querySelector(".article-image figcaption a").getAttribute("href")).toBe(article.sourceUrl);
+    expect(container.querySelector(".article-source a").getAttribute("href")).toBe(article.sourceUrl);
+  });
+});
 
 describe("autenticación y rutas por rol", () => {
   it("inicia sesión mediante el API y ADMIN llega al panel", async () => {
@@ -141,6 +194,22 @@ describe("autenticación y rutas por rol", () => {
     expect(seller.textContent).not.toContain("Checkout CLIENTE");
   });
 
+  it("deja a VENDEDOR en la tienda pública al abrir la página", async () => {
+    saveSession(session("VENDEDOR"));
+    spyOn(window, "fetch").and.resolveTo(response(200, []));
+    const container = await render(withAuth(
+      <CartProvider>
+        <Routes>
+          <Route path="/" element={<StoreLayout />}><Route index element={<p>Tienda pública</p>} /></Route>
+          <Route path="/admin/productos" element={<p>Panel de administración</p>} />
+        </Routes>
+      </CartProvider>,
+    ));
+
+    expect(container.textContent).toContain("Tienda pública");
+    expect(container.textContent).not.toContain("Panel de administración");
+  });
+
   it("limita VENDEDOR a productos y redirige fuera de usuarios", async () => {
     saveSession(session("VENDEDOR"));
     const container = await render(withAuth(
@@ -182,6 +251,21 @@ describe("cliente central del API", () => {
 
     const headers = new Headers(fetchSpy.calls.mostRecent().args[1].headers);
     expect(headers.get("Authorization")).toBe("Bearer access-current");
+  });
+
+  it("no envía sesiones guardadas en las peticiones públicas de la tienda", async () => {
+    saveSession(session());
+    const fetchSpy = spyOn(window, "fetch").and.resolveTo(response(200, []));
+
+    await api.get("/api/v1/productos");
+    await api.get("/api/v1/categorias");
+    await api.post("/api/v1/contacto", { nombre: "Ana", correo: "ana@example.com", comentario: "Hola" });
+
+    expect(fetchSpy).toHaveBeenCalledTimes(3);
+    fetchSpy.calls.allArgs().forEach(([, options]) => {
+      expect(new Headers(options.headers).get("Authorization")).toBeNull();
+    });
+    expect(getSession().refreshToken).toBe("refresh-old");
   });
 
   it("renueva tokens tras un 401 y reintenta la petición una sola vez", async () => {

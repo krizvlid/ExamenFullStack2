@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
-import { imageUrl } from "../../data/storefrontData.js";
+import PerfumeArtwork from "./PerfumeArtwork.jsx";
 
 export default function CategoryCard({ category }) {
   return (
     <Link className="category-card" to={`/tienda/categoria/${category.slug}`}>
-      <img src={imageUrl(category.image)} alt="" />
+      <PerfumeArtwork name={category.name} variant={category.id} />
       <span className="category-card__content">
         <strong>{category.name}</strong>
         <span>{category.description}</span>

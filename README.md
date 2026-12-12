@@ -1,6 +1,6 @@
-# SAKE D. BINKS
+# CASA NÉROLI
 
-Tienda de moda migrada a React para EP2 DSY1104. El repositorio conserva también
+Tienda de perfumería migrada a React para EP2 DSY1104. El repositorio conserva también
 la versión original en HTML, CSS y JavaScript como referencia visual.
 
 ## Estructura

@@ -3,13 +3,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useCart } from "../cart/CartContext.jsx";
 import { useAuth } from "../../auth/AuthContext.jsx";
 
-const collectionLinks = [
-  { path: "/tienda/categoria/mujer", label: "MUJER" },
-  { path: "/tienda/categoria/hombre", label: "HOMBRE" },
-  { path: "/tienda/categoria/ninos", label: "NIÑOS" },
-  { path: "/tienda/categoria/accesorios", label: "ACCESORIOS" },
-];
-
 export default function StoreNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [error, setError] = useState("");
@@ -33,7 +26,7 @@ export default function StoreNavbar() {
 
   return (
     <header className={`store-navbar${isHome ? " store-navbar--home" : ""}`}>
-      <Link className="store-navbar__logo" to="/" onClick={closeMenu}>SAKE D. BINKS</Link>
+      <Link className="store-navbar__logo" to="/" onClick={closeMenu}>CASA <span>NÉROLI</span></Link>
       <button
         className="store-navbar__toggle"
         type="button"
@@ -45,20 +38,8 @@ export default function StoreNavbar() {
       </button>
       <nav className={`store-navbar__links${menuOpen ? " is-open" : ""}`} aria-label="Navegación principal">
         {error && <p className="form-error" role="alert">{error}</p>}
-        <Link to="/tienda/productos" onClick={closeMenu}>Productos</Link>
-        <div className="dropdown store-navbar__dropdown">
-          <button className="store-navbar__link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Categorías
-          </button>
-          <ul className="dropdown-menu">
-            <li><Link className="dropdown-item" to="/tienda/categorias" onClick={closeMenu}>Todas las categorías</Link></li>
-            {collectionLinks.map(({ path, label }) => (
-              <li key={path}><Link className="dropdown-item" to={path} onClick={closeMenu}>{label}</Link></li>
-            ))}
-          </ul>
-        </div>
-        <Link to="/tienda/ofertas" onClick={closeMenu}>Ofertas</Link>
-        <Link to="/tienda/nosotros" onClick={closeMenu}>Nosotros</Link>
+        <Link to="/tienda/ofertas" onClick={closeMenu}>Ediciones Limitadas</Link>
+        <Link to="/tienda/nosotros" onClick={closeMenu}>Hechas en casa</Link>
         <Link to="/tienda/blogs" onClick={closeMenu}>Blogs</Link>
         <Link to="/tienda/contacto" onClick={closeMenu}>Contacto</Link>
         <div className="store-navbar__account">
@@ -79,7 +60,7 @@ export default function StoreNavbar() {
               <Link to="/tienda/registro" onClick={closeMenu}>Registro</Link>
             </>
           )}
-          <Link to="/carrito" onClick={closeMenu}>Cesta ({count})</Link>
+          <Link to="/carrito" onClick={closeMenu}>Bolsa ({count})</Link>
         </div>
       </nav>
     </header>

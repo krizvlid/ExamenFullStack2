@@ -128,7 +128,7 @@ export function ReceiptPage() {
   return <>
     <PageHeading title="Boleta" description={`Orden ${order.numero || order.id}`}><Link className="btn btn-outline-dark" to="/admin/ordenes">Volver a órdenes</Link></PageHeading>
     <section className="admin-card admin-receipt">
-      <div className="admin-receipt__brand">SAKE D. BINKS <span className="float-end fw-normal">BOLETA</span></div>
+      <div className="admin-receipt__brand">CASA NÉROLI <span className="float-end fw-normal">BOLETA</span></div>
       <dl className="row mt-4">
         <dt className="col-sm-4">N° de orden</dt><dd className="col-sm-8">{order.numero || order.id}</dd>
         <dt className="col-sm-4">Cliente</dt><dd className="col-sm-8">{order.nombre || "—"} · {order.correo || "—"}</dd>

@@ -1,16 +1,18 @@
 import CategoryCard from "../components/storefront/CategoryCard.jsx";
-import { categories, useStoreData } from "../data/storefrontData.js";
+import { categories, isStorefrontCategory, useStoreData } from "../data/storefrontData.js";
 
 export default function CategoriesPage() {
   useStoreData();
+  const storefrontCategories = categories.filter(isStorefrontCategory);
   return (
     <section className="page-shell">
       <header className="store-intro">
-        <span className="eyebrow">SAKE D. BINKS / CATEGORÍAS</span>
-        <h1>Encuentra tu colección.</h1>
-        <p className="lead">Explora nuestras selecciones de temporada.</p>
+        <span className="eyebrow">CASA NÉROLI / FAMILIAS</span>
+        <h1>Encuentra tu esencia.</h1>
+        <p className="lead">Explora la selección y descubre por dónde empezar tu próximo viaje olfativo.</p>
       </header>
-      <div className="category-grid">{categories.map((category) => <CategoryCard key={category.id} category={category} />)}</div>
+      <div className="category-grid">{storefrontCategories.map((category) => <CategoryCard key={category.id} category={category} />)}</div>
+      {storefrontCategories.length === 0 && <p className="empty-state">Estamos preparando nuestras familias olfativas. Vuelve pronto para descubrirlas.</p>}
     </section>
   );
 }

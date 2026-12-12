@@ -45,7 +45,7 @@ export default function RegisterPage() {
         <header className="intro">
           <span className="eyebrow">Tu cuenta</span>
           <h1>Hazlo tuyo.</h1>
-          <p className="lead">Regístrate para guardar tus datos y seguir de cerca tus próximas compras.</p>
+          <p className="lead">Crea tu cuenta para guardar tus datos y tener tus fragancias favoritas siempre cerca.</p>
         </header>
         <form className="form-panel" onSubmit={handleSubmit}>
           <div className="form-group"><label htmlFor="register-name">Nombre completo</label><input id="register-name" name="nombre" autoComplete="name" maxLength="120" required /></div>

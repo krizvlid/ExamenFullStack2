@@ -22,6 +22,7 @@ import CustomerProfilePage from "./pages/CustomerProfilePage.jsx";
 import ProtectedRoute from "./components/cart/ProtectedRoute.jsx";
 import AdminRoute from "./components/admin/AdminRoute.jsx";
 import AdminLayout from "./components/admin/AdminLayout.jsx";
+import ContactMessagesPage from "./pages/admin/ContactMessagesPage.jsx";
 import {
   AdminDashboardPage,
   AdminProfilePage,
@@ -53,12 +54,13 @@ export default function App() {
 
   return (
     <>
-    {dataError && <div className="page-shell"><p className="form-error" role="alert">{dataError}</p><button className="btn btn-outline-dark btn-sm" type="button" onClick={() => setDataError("")}>Cerrar</button></div>}
+    {dataError && <div className="store-data-alert" role="alert"><p>{dataError}</p><button className="btn btn-outline-dark btn-sm" type="button" onClick={() => setDataError("")}>Cerrar</button></div>}
     <Routes>
       <Route element={<AdminRoute />}>
         <Route path="admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboardPage />} />
           <Route path="ordenes" element={<OrdersPage />} />
+          <Route path="contacto" element={<ContactMessagesPage />} />
           <Route path="ordenes/:id/boleta" element={<ReceiptPage />} />
           <Route path="productos" element={<ProductsAdminPage />} />
           <Route path="productos/:id" element={<ProductAdminDetailPage />} />

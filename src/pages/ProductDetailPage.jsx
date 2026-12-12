@@ -8,15 +8,16 @@ import {
   getProductSizeStock,
   getProductSizes,
   getProductStockCode,
-  imageUrl,
+  isStorefrontProduct,
   products,
   useStoreData,
 } from "../data/storefrontData.js";
+import PerfumeArtwork from "../components/storefront/PerfumeArtwork.jsx";
 
 export default function ProductDetailPage() {
   const { loading, error } = useStoreData();
   const { id } = useParams();
-  const product = products.find((item) => String(item.id) === id);
+  const product = products.find((item) => isStorefrontProduct(item) && String(item.id) === id);
   const sizes = product ? getProductSizes(product) : [];
   const [selectedSize, setSelectedSize] = useState(sizes[0] ?? "");
   const [selectedColor, setSelectedColor] = useState(0);
@@ -39,7 +40,7 @@ export default function ProductDetailPage() {
   if (!product) {
     if (loading) return <section className="page-shell" aria-live="polite">Cargando producto…</section>;
     if (error) return <section className="page-shell"><p className="form-error" role="alert">{error}</p></section>;
-    return <section className="page-shell"><h1>Producto no encontrado</h1><Link className="text-link" to="/tienda/productos">Volver a productos</Link></section>;
+    return <section className="page-shell"><h1>Producto no encontrado</h1><Link className="text-link" to="/">Volver al inicio</Link></section>;
   }
 
   const colorOptions = [
@@ -61,12 +62,12 @@ export default function ProductDetailPage() {
   return (
     <div className="product-detail-container">
       <div className="product-gallery" id="gallery-container">
-        {activeColor.images.map((image, index) => <img key={`${image}-${index}`} src={imageUrl(image)} alt={`${product.name}, vista ${index + 1}`} />)}
+        <PerfumeArtwork name={product.name} variant={product.id} />
       </div>
       <div className="product-info-panel">
         <h1 className="product-title">{product.stockName ?? product.name}</h1>
         <p className="product-price">{formatPrice(product.price)}</p>
-        <span className="color-label">COLOR: {activeColor.name}</span>
+        <span className="color-label">ESENCIA: {activeColor.name}</span>
         <div className="colors-container">
           {colorOptions.map((color, index) => (
             <button
@@ -77,7 +78,7 @@ export default function ProductDetailPage() {
               aria-label={`Color ${color.name}`}
               aria-pressed={index === selectedColor}
             >
-              <img src={imageUrl(color.thumb || color.images[0])} alt={color.name} />
+              <PerfumeArtwork name={color.name} variant={index + 1} />
             </button>
           ))}
         </div>

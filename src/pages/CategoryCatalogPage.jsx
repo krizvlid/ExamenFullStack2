@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import ProductCard from "../components/storefront/ProductCard.jsx";
-import { categories, products, useStoreData } from "../data/storefrontData.js";
+import { categories, isStorefrontCategory, isStorefrontProduct, limitCategoryProducts, products, useStoreData } from "../data/storefrontData.js";
 
 const categoryAliases = {
   ninos: "ninos",
@@ -13,7 +13,7 @@ export default function CategoryCatalogPage() {
   const { categoryId } = useParams();
   const { loading, error } = useStoreData();
   const slug = categoryAliases[categoryId] || categoryId;
-  const category = categories.find((item) => item.slug === slug);
+  const category = categories.filter(isStorefrontCategory).find((item) => item.slug === slug);
 
   if (loading && categories.length === 0) {
     return <section className="page-shell" aria-live="polite">Cargando categoría…</section>;
@@ -25,11 +25,14 @@ export default function CategoryCatalogPage() {
     return <section className="page-shell"><h1>Categoría no encontrada</h1><Link className="text-link" to="/">Volver a la tienda</Link></section>;
   }
 
-  const categoryProducts = products.filter((product) => product.category === category.id);
+  const categoryProducts = limitCategoryProducts(
+    category.slug,
+    products.filter((product) => product.category === category.id && isStorefrontProduct(product)),
+  );
   return (
     <section className="page-shell">
       <header className="store-intro">
-        <span className="eyebrow">SAKE D. BINKS / CATEGORÍAS</span>
+        <span className="eyebrow">CASA NÉROLI / FAMILIAS</span>
         <h1>{category.name}</h1>
         <p className="lead">{category.description}</p>
       </header>

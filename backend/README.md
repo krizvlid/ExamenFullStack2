@@ -29,7 +29,7 @@ La clave debe mantenerse igual entre reinicios para que sigan vigentes los acces
 [Environment]::SetEnvironmentVariable("JWT_SECRET", $env:JWT_SECRET, "User")
 ```
 
-Abre una terminal nueva después de establecer una variable persistente. La conexión crea la base `sake_tienda2` si no existe; Hibernate crea y actualiza las cinco tablas de esta etapa.
+Abre una terminal nueva después de establecer una variable persistente. La conexión crea la base `sake_tienda2` si no existe; Hibernate crea y actualiza las tablas de esta etapa.
 
 ## Ejecutar
 
@@ -60,7 +60,7 @@ Las imágenes deben existir en `..\Imagenes` al ejecutar desde `backend`. Puedes
 - `POST /api/v1/auth/refresh`: acepta el refresh token anterior y lo reemplaza por uno nuevo. El anterior solo se puede usar una vez; en la base solo se conserva su hash.
 - `POST /api/v1/auth/logout`: requiere access token y revoca el refresh token guardado.
 
-Las lecturas `GET /api/v1/productos` y `GET /api/v1/categorias` son públicas. El resto de recursos requiere access token. `ADMIN` tiene acceso completo; `VENDEDOR` puede leer productos y boletas; `CLIENTE` puede leer catálogo y crear/consultar solo sus propias boletas. Una cuenta sin permiso recibe `403`; una petición protegida sin token válido recibe `401`. Swagger tiene el botón **Authorize**; pega el access token sin escribir `Bearer `.
+Las lecturas `GET /api/v1/productos` y `GET /api/v1/categorias`, junto con `POST /api/v1/contacto`, son públicas. La lectura `GET /api/v1/contacto` requiere rol `ADMIN`; el resto de recursos requiere access token. `ADMIN` tiene acceso completo; `VENDEDOR` puede leer productos y boletas; `CLIENTE` puede leer catálogo y crear/consultar solo sus propias boletas. Una cuenta sin permiso recibe `403`; una petición protegida sin token válido recibe `401`. Swagger tiene el botón **Authorize**; pega el access token sin escribir `Bearer `.
 
 ### Usuarios de demostración opcionales
 
@@ -81,9 +81,10 @@ Los correos son `admin@sake.test`, `vendedor@sake.test` y `cliente@sake.test`, c
 - `GET/POST /api/v1/categorias`, `GET/PUT/DELETE /api/v1/categorias/{id}`
 - `GET/POST /api/v1/usuarios`, `GET/PUT/DELETE /api/v1/usuarios/{id}`
 - `GET/POST /api/v1/boletas`, `GET/PUT/DELETE /api/v1/boletas/{id}`
+- `POST /api/v1/contacto` (público) y `GET /api/v1/contacto` (ADMIN)
 
 Las altas devuelven `201`, las eliminaciones `204` y las respuestas de error contienen estado, mensaje y detalles de validación. Las contraseñas se guardan usando BCrypt y nunca aparecen en las respuestas.
 
 ## Modelo de datos
 
-El esquema contiene exactamente cinco tablas: `usuario`, `categoria`, `producto`, `boleta` y `detalle_boleta`. El hash y la expiración del refresh token se guardan en la tabla `usuario`, sin crear tablas adicionales. Las listas de imágenes y tallas se guardan como JSON en columnas de `producto`. Las relaciones de ventas son usuario 1-N boleta, boleta 1-N detalle, producto 1-N detalle y categoría 1-N producto.
+El esquema contiene las tablas `usuario`, `categoria`, `producto`, `boleta`, `detalle_boleta` y `mensaje_contacto`. El hash y la expiración del refresh token se guardan en la tabla `usuario`. Los mensajes del formulario se conservan en `mensaje_contacto` y solo ADMIN puede consultarlos.

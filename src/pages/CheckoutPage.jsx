@@ -3,7 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api.js";
 import { useAuth } from "../auth/AuthContext.jsx";
 import { useCart } from "../components/cart/CartContext.jsx";
-import { formatPrice, imageUrl, refreshCollection } from "../data/storefrontData.js";
+import { formatPrice, refreshCollection } from "../data/storefrontData.js";
+import PerfumeArtwork from "../components/storefront/PerfumeArtwork.jsx";
 
 export default function CheckoutPage() {
   const { cart, total, storageError, clearCart } = useCart();
@@ -68,7 +69,7 @@ export default function CheckoutPage() {
       {cart.length === 0 ? (
         <div className="cart-empty">
           <p>Tu cesta está vacía.</p>
-          <Link className="store-text-link" to="/tienda/productos">Volver a productos</Link>
+          <Link className="store-text-link" to="/">Volver al inicio</Link>
         </div>
       ) : (
         <div className="checkout-layout">
@@ -84,7 +85,7 @@ export default function CheckoutPage() {
             <h2>Resumen</h2>
             {cart.map((item) => (
               <div className="checkout-summary__item" key={`${item.id}-${item.size}-${item.color}`}>
-                {item.image && <img src={imageUrl(item.image)} alt="" />}
+                <PerfumeArtwork name={item.name} variant={item.id} />
                 <span>{item.name} · {item.size} × {item.quantity}</span>
                 <strong>{formatPrice(item.price * item.quantity)}</strong>
               </div>

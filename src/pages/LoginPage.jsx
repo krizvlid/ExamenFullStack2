@@ -41,7 +41,7 @@ export default function LoginPage() {
   return (
     <section className="auth-page">
       <div className="login-card">
-        <h2>Sake D. Binks</h2>
+        <h2>Casa Néroli</h2>
         {location.state?.sessionExpired && <p className="form-error" role="status">Tu sesión venció. Inicia sesión nuevamente.</p>}
         <form id="form-login" onSubmit={handleSubmit}>
           <div className="form-group"><label htmlFor="login-email">Correo electrónico</label><input id="login-email" name="email" type="email" placeholder="ejemplo@correo.cl" autoComplete="username" required /></div>

@@ -6,6 +6,7 @@ import "./admin.css";
 const navigation = [
   { label: "Dashboard", to: "/admin", end: true, icon: "⌂" },
   { label: "Órdenes / Boletas", to: "/admin/ordenes", icon: "▤" },
+  { label: "Mensajes", to: "/admin/contacto", icon: "✉" },
   { label: "Productos", to: "/admin/productos", icon: "◇" },
   { label: "Categorías", to: "/admin/categorias", icon: "▦" },
   { label: "Usuarios", to: "/admin/usuarios", icon: "♙" },
@@ -37,7 +38,7 @@ export default function AdminLayout() {
       <aside className="admin-sidebar">
         <NavLink className="admin-brand" to="/admin">
           <span className="admin-brand__mark">S</span>
-          <span>SAKE D. BINKS<small>Administración</small></span>
+          <span>CASA NÉROLI<small>Administración</small></span>
         </NavLink>
         <nav className="admin-nav" aria-label="Administración">
           {visibleNavigation.map(({ label, to, end, icon }) => (

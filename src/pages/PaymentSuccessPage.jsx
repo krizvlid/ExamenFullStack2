@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { api } from "../api.js";
-import { formatPrice, imageUrl } from "../data/storefrontData.js";
+import { formatPrice } from "../data/storefrontData.js";
+import PerfumeArtwork from "../components/storefront/PerfumeArtwork.jsx";
 
 export default function PaymentSuccessPage() {
   const location = useLocation();
@@ -25,10 +26,10 @@ export default function PaymentSuccessPage() {
   }, [order, receiptId]);
 
   if (error) {
-    return <section className="page-shell"><p className="form-error" role="alert">{error}</p><Link className="store-text-link" to="/tienda/productos">Volver a la tienda</Link></section>;
+    return <section className="page-shell"><p className="form-error" role="alert">{error}</p><Link className="store-text-link" to="/">Volver al inicio</Link></section>;
   }
   if (!order) {
-    return <section className="page-shell">{receiptId ? "Cargando boleta…" : <><h1>No hay una boleta para mostrar.</h1><Link className="store-text-link" to="/tienda/productos">Volver a la tienda</Link></>}</section>;
+    return <section className="page-shell">{receiptId ? "Cargando boleta…" : <><h1>No hay una boleta para mostrar.</h1><Link className="store-text-link" to="/">Volver al inicio</Link></>}</section>;
   }
 
   const details = order.detalles || [];
@@ -43,14 +44,14 @@ export default function PaymentSuccessPage() {
       <div className="payment-result__items">
         {details.map((item, index) => (
           <div className="checkout-summary__item" key={`${item.productoId}-${index}`}>
-            {item.imagen && <img src={imageUrl(item.imagen)} alt="" />}
+            <PerfumeArtwork name={item.nombreProducto} variant={item.productoId} />
             <span>{item.nombreProducto} · {item.talla || "Única"} × {item.cantidad}</span>
             <strong>{formatPrice(item.subtotal)}</strong>
           </div>
         ))}
       </div>
       <p className="payment-result__total">Total <strong>{formatPrice(order.total)}</strong></p>
-      <Link className="store-button payment-result__button" to="/tienda/productos">Seguir comprando</Link>
+      <Link className="store-button payment-result__button" to="/">Volver a la tienda</Link>
     </section>
   );
 }

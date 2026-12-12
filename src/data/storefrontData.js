@@ -18,8 +18,8 @@ const pendingRequests = new Map();
 const listeners = new Set();
 let version = 0;
 
-export const defaultProductDescription = "Prenda confeccionada con tejidos seleccionados de alta calidad. Diseño de la colección actual de SAKE D. BINKS.";
-export const defaultProductMaterials = "100% materiales de primera selección. Lavar a mano o ciclo delicado en agua fría.";
+export const defaultProductDescription = "Una composición creada para acompañarte de cerca. Cada nota evoluciona sobre la piel y deja una estela única.";
+export const defaultProductMaterials = "Familia olfativa y notas de la fragancia. Conservar en un lugar fresco, seco y alejado de la luz directa.";
 
 function slugify(value) {
   return String(value ?? "")
@@ -260,35 +260,54 @@ listeners.add(() => {
 
 export const articles = [
   {
-    id: "silueta",
-    category: "Moda",
-    title: "Adidas presenta un adelanto de su colaboración con la estrella del K-pop Jennie",
-    summary: "mientras el gigante de la ropa deportiva continúa aprovechando las colaboraciones con celebridades para impulsar su crecimiento.",
-    image: "Noticia1.avif",
+    id: "ifra-science-first",
+    category: "Ciencia y seguridad",
+    title: "IFRA lanza nueve videos sobre sus estándares de seguridad",
+    summary: "La serie #ScienceFirst explica cómo se crean los estándares y cómo se aplican a ingredientes y productos perfumados.",
+    publishedAt: "2026-12-08",
+    publishedLabel: "8 de diciembre de 2026",
+    source: "IFRA",
+    sourceUrl: "https://ifrafragrance.org/latest-updates/ifra-news/sciencefirst-nine-short-films-on-how-the-ifra-standards-work",
+    image: "/Imagenes/ifra-blog-sciencefirst.jpg",
+    imageAlt: "Campaña #ScienceFirst de IFRA sobre sus estándares de seguridad.",
     paragraphs: [
-      "Jennie asume el papel de codiseñadora con una colección que une la funcionalidad deportiva y una estética inspirada en el ballet.",
-      "La propuesta incluye prendas y complementos que reinterpretan siluetas clásicas con una energía actual, cuidando los detalles y las proporciones.",
+      "El 8 de diciembre de 2026, la Asociación Internacional de Fragancias (IFRA) presentó #ScienceFirst, una serie de nueve videos breves dedicados a explicar cómo funcionan sus estándares de uso.",
+      "Según IFRA, estos estándares se apoyan en evaluaciones científicas independientes y pueden prohibir un ingrediente, limitar su concentración o establecer condiciones para utilizarlo. La serie también aborda dudas sobre materiales naturales y certificados de conformidad.",
+      "La iniciativa busca hacer más comprensible el papel de la ciencia en la seguridad de las fragancias. IFRA anunció que publicaría un video semanal hasta el 16 de febrero de 2027.",
     ],
   },
   {
-    id: "texturas",
-    category: "Colección",
-    title: "Nueva York abraza el renacimiento de las marcas emblemáticas estadounidenses",
-    summary: "La Semana de la Moda de Nueva York comenzará la próxima semana con una selección de marcas de legado estadounidense que han logrado atraer a los compradores más jóvenes de la generación Z, pese a las dificultades más amplias que atraviesa el sector del lujo a escala mundial.",
-    image: "Noticia2.avif",
+    id: "beijing-fragrance-safety",
+    category: "Industria",
+    title: "Expertos se reúnen en Beijing para hablar sobre seguridad de fragancias",
+    summary: "Más de cien especialistas participaron en un seminario organizado por IFRA y CAFFCI sobre ciencia y regulación.",
+    publishedAt: "2026-12-07",
+    publishedLabel: "7 de diciembre de 2026",
+    source: "IFRA",
+    sourceUrl: "https://ifrafragrance.org/latest-updates/ifra-news/ifra-and-caffci-hold-fragrance-safety-seminar-in-beijing",
+    image: "/Imagenes/ifra-blog-beijing.jpg",
+    imageAlt: "Seminario de seguridad de fragancias de IFRA y CAFFCI en Beijing.",
     paragraphs: [
-      "La Semana de la Moda de Nueva York vuelve a poner en conversación a las casas de tradición estadounidense y a una nueva generación de diseñadores.",
-      "Materiales reconocibles, prendas versátiles y una mirada renovada son parte de las claves que mantienen vigente este legado.",
+      "El 3 de diciembre de 2026, IFRA y la Asociación China de Industrias de Fragancias, Sabores y Cosméticos (CAFFCI) realizaron en Beijing un seminario internacional sobre seguridad de fragancias y sabores.",
+      "De acuerdo con IFRA, asistieron más de cien especialistas en regulación, toxicología e industria. Las sesiones trataron la ciencia de seguridad y los estándares de IFRA, con aportes de instituciones y empresas del sector.",
+      "El encuentro forma parte del trabajo conjunto de ambas organizaciones para promover enfoques científicos y coordinación regulatoria en China.",
     ],
   },
   {
-    id: "armario",
-    category: "Moda",
-    title: "Sake D Binks New York elige a Kendall Jenner como imagen de su campaña para este otoño",
-    summary: "Sake D Binks New York ha fichado a Kendall Jenner para su campaña de otoño 2026.",
-    image: "NoticiaK1.png",
+    id: "twelve-notes-calendar",
+    category: "Ingredientes",
+    title: "IFRA propone descubrir doce notas aromáticas en su calendario de diciembre",
+    summary: "La iniciativa presenta ingredientes, su origen y su función en un acorde, desde las notas cítricas hasta las maderas.",
+    publishedAt: "2026-12-01",
+    publishedLabel: "1 de diciembre de 2026",
+    source: "IFRA",
+    sourceUrl: "https://ifrafragrance.org/latest-updates/ifra-news/twelve-notes-of-christmas-build-a-festive-fragrance-accord-with-ifra",
+    image: "/Imagenes/ifra-blog-christmas.jpg",
+    imageAlt: "Calendario Twelve Notes of Christmas de IFRA.",
     paragraphs: [
-      "Sake D Binks New York ha fichado a Kendall Jenner para su campaña de otoño 2026. Fotografiada por Mert Alas, Jenner debuta como imagen de la marca en enclaves emblemáticos de Nueva York.",
+      "El 1 de diciembre de 2026, IFRA abrió su calendario “Twelve notes of Christmas”. Cada día hábil hasta el 16 de diciembre, la organización presenta un ingrediente utilizado en perfumería.",
+      "La publicación describe de dónde procede cada material, a qué huele y qué papel puede tener en una composición. El recorrido comienza con notas de salida como naranja dulce y jengibre, pasa por especias y termina con maderas como el cedro, además de vainilla y resinas.",
+      "La propuesta invita a observar cómo se combinan ingredientes distintos para construir un acorde aromático.",
     ],
   },
 ];
@@ -310,6 +329,20 @@ export function getProductSizeStock(product) {
 
 export function getProductStockCode(product) {
   return product.sku || product.code || String(product.id);
+}
+
+export function limitCategoryProducts(categorySlug, categoryProducts) {
+  return categorySlug === "mujer" || categorySlug === "hombre"
+    ? categoryProducts.slice(0, 6)
+    : categoryProducts;
+}
+
+export function isStorefrontCategory(category) {
+  return category.slug !== "accesorios";
+}
+
+export function isStorefrontProduct(product) {
+  return product.categorySlug !== "accesorios";
 }
 
 export function usesPerSizeStock() {

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../components/cart/CartContext.jsx";
-import { formatPrice, imageUrl } from "../data/storefrontData.js";
+import { formatPrice } from "../data/storefrontData.js";
+import PerfumeArtwork from "../components/storefront/PerfumeArtwork.jsx";
 
 export default function CartPage() {
   const { cart, total, storageError, updateQuantity, removeItem } = useCart();
@@ -17,19 +18,20 @@ export default function CartPage() {
   }
 
   return (
-    <section className="cart-container">
-      <h2>TU CESTA</h2>
+    <section className="page-shell cart-page">
+      <span className="eyebrow">CASA NÉROLI / TU SELECCIÓN</span>
+      <h1 className="store-page-title">Tu bolsa</h1>
       {(storageError || error) && <p className="form-error" role="alert">{storageError || error}</p>}
       {cart.length === 0 ? <p>Tu cesta está vacía.</p> : (
         <div id="lista-carrito">
           {cart.map((item) => (
             <article className="cart-item" key={`${item.id}-${item.color}-${item.size}`}>
-              {item.image && <img src={imageUrl(item.image)} alt={item.name} />}
+              <PerfumeArtwork name={item.name} variant={item.id} />
               <div className="cart-item__description">
                 <strong>{item.name}</strong><br />
-                <small>Color: {item.color || "Único"}</small><br />
+                <small>Esencia: {item.color || "Única"}</small><br />
                 <small>{formatPrice(item.price)}</small><br />
-                <small>Talla: {item.size || "Única"}</small>
+                <small>Formato: {item.size || "Único"}</small>
               </div>
               <div className="quantity-controls">
                 <button className="btn-qty" type="button" aria-label="Disminuir cantidad" disabled={item.quantity <= 1} onClick={() => changeQuantity(item, -1)}>-</button>
@@ -45,7 +47,7 @@ export default function CartPage() {
       <div className="cart-summary">
         <h4>TOTAL: <span id="total-carrito">{formatPrice(total)}</span></h4>
         <br />
-        <Link className="btn-checkout" to="/tienda/checkout">PROCEDER AL PAGO</Link>
+        <Link className="btn-checkout" to="/tienda/checkout">Continuar al pago</Link>
       </div>
     </section>
   );

@@ -1,0 +1,318 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #fff;
+    color: #000;
+}
+
+/* Header Fijo Superior */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background-color: #fff;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #000;
+}
+
+.nav-links a, .user-links a {
+    color: #000;
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-left: 20px;
+    opacity: 0.7;
+}
+
+.nav-links a.active {
+    opacity: 1;
+    font-weight: 600;
+}
+
+/* Estructura Principal */
+.layout-wrapper {
+    display: flex;
+    margin-top: 100px;
+}
+
+/* Menú Lateral Izquierdo Fijo */
+.sidebar-menu {
+    width: 280px;
+    position: fixed;
+    top: 100px;
+    left: 40px;
+    height: calc(100vh - 120px);
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.sidebar-menu::-webkit-scrollbar {
+    display: none;
+}
+
+.sidebar-menu ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.sidebar-menu li {
+    margin-bottom: 16px;
+}
+
+.sidebar-menu a {
+    color: #000;
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.4;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.sidebar-menu a:hover, .sidebar-menu a.active-category {
+    opacity: 1;
+    font-weight: 600;
+    transform: translateX(4px);
+}
+
+/* Área de Contenido */
+.catalog-content {
+    margin-left: 300px;
+    padding: 10px 50px 100px 0;
+    width: 100%;
+}
+
+.category-section {
+    margin-bottom: 160px;
+    scroll-margin-top: 110px;
+}
+
+.editorial-container {
+    display: flex;
+    flex-direction: column;
+    gap: 140px;
+}
+
+.editorial-product {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.product-link-group {
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* --- FORMATOS LARGOS --- */
+
+/* FORMATO 1: IMÁGENES DESFASADAS */
+.editorial-staggered {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    width: 100%;
+}
+
+.staggered-item {
+    width: 68%;
+    height: 130vh;
+    min-height: 950px;
+    overflow: hidden;
+    background-color: #f4f4f4;
+}
+
+.staggered-item.align-left {
+    align-self: flex-start;
+}
+
+.staggered-item.align-right {
+    align-self: flex-end;
+}
+
+/* FORMATO 2: GRILLA */
+.editorial-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    width: 100%;
+}
+
+.editorial-image-wrapper.full-width {
+    grid-column: span 2;
+    width: 75%;
+    margin: 0 auto;
+    height: 140vh;
+    min-height: 1000px;
+}
+
+.editorial-image-wrapper.half-width {
+    height: 115vh;
+    min-height: 850px;
+}
+
+.editorial-image-wrapper {
+    overflow: hidden;
+    background-color: #f4f4f4;
+}
+
+/* FORMATO 3: DISEÑO ASIMÉTRICO */
+.editorial-asymmetric {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 25px;
+    width: 100%;
+}
+
+.asymmetric-main {
+    height: 130vh;
+    min-height: 950px;
+    overflow: hidden;
+    background-color: #f4f4f4;
+}
+
+.asymmetric-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    height: 130vh;
+    min-height: 950px;
+}
+
+.asymmetric-sub {
+    height: calc(50% - 12.5px);
+    overflow: hidden;
+    background-color: #f4f4f4;
+}
+
+/* FORMATO 4: TRÍPTICO DE 3 COLUMNAS */
+.editorial-triptych {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+}
+
+.triptych-item {
+    height: 110vh;
+    min-height: 800px;
+    overflow: hidden;
+    background-color: #f4f4f4;
+}
+
+/* FORMATO 5: DÚO EN PARALELO */
+.editorial-duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    width: 95%;
+    margin: 0 auto;
+}
+
+.duo-item {
+    height: 130vh;
+    min-height: 950px;
+    overflow: hidden;
+    background-color: #f4f4f4;
+}
+
+/* SECCIÓN ZAPATOS */
+#zapatos .single-shoe-wrapper {
+    width: 75%;
+    margin: 0 auto;
+    height: 120vh !important;
+    min-height: 850px;
+    overflow: hidden;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ENCUADRE DE ROPA GENERAL */
+.editorial-image-wrapper img, 
+.staggered-item img, 
+.asymmetric-main img, 
+.asymmetric-sub img,
+.triptych-item img,
+.duo-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: top center !important;
+    transition: transform 0.6s ease;
+}
+
+/* ENCUADRE ESPECÍFICO PARA ZAPATOS (NO RECORTA Y MUESTRA IMAGEN COMPLETA) */
+.single-shoe-wrapper img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    padding: 30px;
+    transition: transform 0.6s ease;
+}
+
+/* EFECTO HOVER GENERAL */
+.editorial-image-wrapper:hover img, 
+.staggered-item:hover img, 
+.asymmetric-main:hover img, 
+.asymmetric-sub:hover img,
+.triptych-item:hover img,
+.duo-item:hover img,
+.single-shoe-wrapper:hover img {
+    transform: scale(1.02);
+}
+
+/* INFORMACIÓN DE PRODUCTO */
+.editorial-info {
+    margin-top: 30px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.product-name {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+    opacity: 0.9;
+}
+
+.product-price {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    opacity: 0.6;
+}

@@ -1,0 +1,213 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #fff;
+    color: #000;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background-color: #fff;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #000;
+}
+
+.nav-links a, .user-links a {
+    color: #000;
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-left: 20px;
+    opacity: 0.7;
+}
+
+.nav-links a.active {
+    opacity: 1;
+    font-weight: 600;
+}
+
+.layout-wrapper {
+    display: flex;
+    margin-top: 100px;
+}
+
+.sidebar-menu {
+    width: 280px;
+    position: fixed;
+    top: 100px;
+    left: 40px;
+    height: calc(100vh - 120px);
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.sidebar-menu::-webkit-scrollbar {
+    display: none;
+}
+
+.sidebar-menu ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.sidebar-menu li {
+    margin-bottom: 16px;
+}
+
+.sidebar-menu a {
+    color: #000;
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.4;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.sidebar-menu a:hover, .sidebar-menu a.active-category {
+    opacity: 1;
+    font-weight: 600;
+    transform: translateX(4px);
+}
+
+.catalog-content {
+    margin-left: 300px;
+    padding: 10px 40px 100px 0;
+    width: 100%;
+}
+
+.category-section {
+    margin-bottom: 140px;
+    scroll-margin-top: 110px;
+}
+
+.editorial-container {
+    display: flex;
+    flex-direction: column;
+    gap: 120px;
+}
+
+.editorial-product {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.product-link-group {
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.editorial-staggered {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+}
+
+.staggered-item {
+    width: 55%; /* Se redujo el ancho para que la proporción vertical sea aún más alta */
+    height: 140vh;
+    min-height: 1100px;
+    overflow: hidden;
+    background-color: #f4f4f4;
+}
+
+.staggered-item.align-left {
+    align-self: flex-start;
+}
+
+.staggered-item.align-right {
+    align-self: flex-end;
+}
+
+.editorial-duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+}
+
+.duo-item {
+    height: 130vh;
+    min-height: 1000px;
+    overflow: hidden;
+    background-color: #f4f4f4;
+}
+
+.single-shoe-wrapper {
+    width: 70%; /* Se hizo un poco más angosto */
+    margin: 0 auto;
+    height: 160vh;
+    min-height: 1300px;
+    overflow: hidden;
+    background-color: #f4f4f4;
+}
+
+.staggered-item img, 
+.duo-item img,
+.single-shoe-wrapper img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    transition: transform 0.6s ease;
+}
+
+.staggered-item:hover img, 
+.duo-item:hover img,
+.single-shoe-wrapper:hover img {
+    transform: scale(1.02);
+}
+
+.editorial-info {
+    margin-top: 25px;
+    text-align: center;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.product-name {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+    opacity: 0.9;
+}
+
+.product-price {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    opacity: 0.6;
+}

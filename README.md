@@ -78,4 +78,7 @@ instaladas localmente; no contienen el código fuente que se debe editar.
 ## Datos de demostración
 
 - Administrador: `admin` / `123`
-- Cliente: `cliente` / `123`
+- Vendedor: `vendedor` / `123`
+- Usuario o cliente: `cliente` / `123` o `usuario` / `123`
+
+Estas cuentas demo se crean automáticamente al iniciar el proyecto en desarrollo.

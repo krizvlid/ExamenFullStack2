@@ -19,32 +19,38 @@ public class DemoUsersConfig {
             UsuarioRepository usuarioRepository,
             PasswordEncoder passwordEncoder,
             @Value("${app.demo-users-enabled:false}") boolean enabled,
-            @Value("${DEMO_ADMIN_PASSWORD:}") String adminPassword,
-            @Value("${DEMO_SELLER_PASSWORD:}") String sellerPassword,
-            @Value("${DEMO_CUSTOMER_PASSWORD:}") String customerPassword) {
+            @Value("${DEMO_ADMIN_PASSWORD:123}") String adminPassword,
+            @Value("${DEMO_SELLER_PASSWORD:123}") String sellerPassword,
+            @Value("${DEMO_CUSTOMER_PASSWORD:123}") String customerPassword) {
         return args -> {
             if (!enabled) {
                 return;
             }
             List<DemoUser> users = List.of(
-                    new DemoUser("admin@sake.test", "Administrador de prueba", Role.ADMIN, adminPassword),
-                    new DemoUser("vendedor@sake.test", "Vendedor de prueba", Role.VENDEDOR, sellerPassword),
-                    new DemoUser("cliente@sake.test", "Cliente de prueba", Role.CLIENTE, customerPassword)
+                    new DemoUser("admin@sake.test", "Administrador", Role.ADMIN, adminPassword),
+                    new DemoUser("vendedor@sake.test", "Vendedor", Role.VENDEDOR, sellerPassword),
+                    new DemoUser("cliente@sake.test", "Usuario", Role.CLIENTE, customerPassword)
             );
             for (DemoUser demoUser : users) {
-                if (demoUser.password().length() < 8 || demoUser.password().length() > 72) {
-                    throw new IllegalStateException("Define la variable de contraseña para " + demoUser.email()
-                            + " con una longitud entre 8 y 72 caracteres.");
+                if (demoUser.password().isBlank() || demoUser.password().length() > 72) {
+                    throw new IllegalStateException("Define la contraseña demo para " + demoUser.email()
+                            + " con una longitud de 1 a 72 caracteres.");
                 }
             }
             for (DemoUser demoUser : users) {
                 String email = demoUser.email().toLowerCase(Locale.ROOT);
                 var existing = usuarioRepository.findByCorreoIgnoreCase(email);
                 if (existing.isPresent()) {
-                    if (existing.get().getRol() != demoUser.role()) {
+                    Usuario usuario = existing.get();
+                    if (usuario.getRol() != demoUser.role()) {
                         throw new IllegalStateException("El usuario de demostración " + email
                                 + " ya existe con otro rol; no se modificaron sus datos.");
                     }
+                    usuario.setNombre(demoUser.name());
+                    usuario.setPassword(passwordEncoder.encode(demoUser.password()));
+                    usuario.setRefreshTokenHash(null);
+                    usuario.setRefreshTokenExpiresAt(null);
+                    usuarioRepository.save(usuario);
                     continue;
                 }
                 Usuario usuario = new Usuario();

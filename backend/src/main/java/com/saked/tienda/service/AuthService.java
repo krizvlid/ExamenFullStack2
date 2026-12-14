@@ -61,7 +61,7 @@ public class AuthService {
     }
 
     public AuthResponse iniciarSesion(LoginRequest request) {
-        Usuario usuario = usuarioRepository.findByCorreoForUpdate(normalizeEmail(request.correo()))
+        Usuario usuario = usuarioRepository.findByCorreoForUpdate(resolveLoginEmail(request.correo()))
                 .orElseThrow(this::invalidCredentials);
         if (!passwordEncoder.matches(request.password(), usuario.getPassword())) {
             throw invalidCredentials();
@@ -140,5 +140,15 @@ public class AuthService {
 
     private String normalizeEmail(String email) {
         return email.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private String resolveLoginEmail(String login) {
+        String normalized = normalizeEmail(login);
+        return switch (normalized) {
+            case "admin" -> "admin@sake.test";
+            case "vendedor" -> "vendedor@sake.test";
+            case "cliente", "usuario" -> "cliente@sake.test";
+            default -> normalized;
+        };
     }
 }

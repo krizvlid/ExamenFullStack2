@@ -73,8 +73,8 @@ export default function LoginPage({ googleClientId } = {}) {
           <p className="google-signup__divider"><span>o ingresa con tu correo</span></p>
         </div>
         <form id="form-login" onSubmit={handleSubmit}>
-          <div className="form-group"><label htmlFor="login-email">Correo electrónico</label><input id="login-email" name="email" type="email" placeholder="ejemplo@correo.cl" autoComplete="username" required /></div>
-          <div className="form-group"><label htmlFor="login-password">Contraseña</label><input id="login-password" name="password" type="password" minLength="8" maxLength="72" placeholder="Ingresa tu contraseña" autoComplete="current-password" required /></div>
+          <div className="form-group"><label htmlFor="login-email">Usuario o correo electrónico</label><input id="login-email" name="email" type="text" placeholder="admin, vendedor o cliente" maxLength="180" autoComplete="username" required /></div>
+          <div className="form-group"><label htmlFor="login-password">Contraseña</label><input id="login-password" name="password" type="password" maxLength="72" placeholder="Ingresa tu contraseña" autoComplete="current-password" required /></div>
           {error && <p className="form-error" role="alert">{error}</p>}
           <button type="submit" disabled={busy}>{busy ? "Ingresando..." : "Ingresar"}</button>
         </form>

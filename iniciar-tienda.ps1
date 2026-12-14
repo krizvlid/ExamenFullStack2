@@ -34,6 +34,10 @@ if ([string]::IsNullOrWhiteSpace($env:JWT_SECRET)) {
     }
 }
 $env:DEMO_CATALOG_ENABLED = "true"
+$env:DEMO_USERS_ENABLED = "true"
+$env:DEMO_ADMIN_PASSWORD = "123"
+$env:DEMO_SELLER_PASSWORD = "123"
+$env:DEMO_CUSTOMER_PASSWORD = "123"
 
 Push-Location $PSScriptRoot
 try {

@@ -8,30 +8,32 @@ la versión original en HTML, CSS y JavaScript como referencia visual.
 ```text
 .
 ├── index.html                 # Entrada de Vite para la aplicación React
-├── src/
-│   ├── components/            # Componentes compartidos por área
-│   │   ├── admin/
-│   │   ├── cart/
-│   │   ├── layout/
-│   │   └── storefront/
-│   ├── data/                  # Datos y persistencia local
-│   ├── pages/                 # Páginas de tienda y administración
-│   │   └── admin/
-│   ├── styles/                # Estilos globales de React
-│   ├── App.jsx                # Rutas
-│   └── main.jsx               # Montaje de React
-├── tests/                     # Pruebas y utilidades de test
+├── interfaz/
+│   ├── componentes/            # Componentes compartidos por área
+│   │   ├── administracion/
+│   │   ├── autenticacion/
+│   │   ├── carrito/
+│   │   ├── estructura/
+│   │   └── escaparate/
+│   ├── datos/                  # Datos y persistencia local
+│   ├── paginas/                 # Páginas de tienda y administración
+│   │   ├── administracion/
+│   │   └── categorias/
+│   ├── estilos/                # Estilos globales de React
+│   ├── Aplicacion.jsx          # Rutas
+│   └── principal.jsx           # Montaje de React
+├── pruebas/                    # Pruebas y utilidades
 ├── Imagenes/                  # Imágenes usadas por ambas versiones
-├── css/                       # Estilos de páginas legacy
-├── js/                        # Scripts de páginas legacy
+├── css/                       # Estilos de páginas antiguas
+├── js/                        # Scripts de páginas antiguas
 ├── vite.config.js
 ├── karma.conf.cjs
-└── contexto.md                # Requisitos y contexto de la evaluación
+└── iniciar-tienda.ps1          # Inicio local de la tienda
 ```
 
 `index.html` es la entrada de la tienda React que sirve Vite. Las antiguas
 páginas HTML de catálogos y detalle de ropa se eliminaron; las páginas HTML
-legacy restantes redirigen a sus equivalentes de la tienda de perfumes.
+restantes redirigen a sus equivalentes de la tienda de perfumes.
 
 ## Comandos
 
@@ -54,11 +56,11 @@ en el puerto 3306. Desde PowerShell, en la carpeta del proyecto, ejecuta:
 
 El script inicia MySQL 8 en Docker si Docker está disponible; si no, usa MySQL
 local en el puerto 3306. Crea/usa la base independiente
-`casa_neroli_perfumes` y luego arranca el backend. Al primer inicio se cargan
+`casa_neroli_perfumes` y luego arranca el servidor. Al primer inicio se cargan
 las categorías y productos de demostración. Con Docker, la información persiste
 en el volumen `casa_neroli_perfumes_data`; `sake_tienda2` no se modifica.
 
-En otra terminal, inicia el frontend:
+En otra terminal, inicia la interfaz:
 
 ```powershell
 npm install

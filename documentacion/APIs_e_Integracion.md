@@ -351,9 +351,9 @@ El refresh token no se guarda en una tabla adicional: solo su hash y expiración
 
 ## 8. Integración con el frontend
 
-El frontend usa React Router y un cliente común en `src/api.js`. La URL se puede cambiar con `VITE_API_BASE_URL`; por defecto es `http://localhost:8081`. El cliente añade `Authorization: Bearer ...`, gestiona errores y, ante un `401`, intenta renovar la sesión una vez. Si el refresh falla, elimina la sesión y dirige al login.
+El frontend usa React Router y un cliente común en `interfaz/servicioApi.js`. La URL se puede cambiar con `VITE_API_BASE_URL`; por defecto es `http://localhost:8081`. El cliente añade `Authorization: Bearer ...`, gestiona errores y, ante un `401`, intenta renovar la sesión una vez. Si el refresh falla, elimina la sesión y dirige al login.
 
-La capa `src/data/storefrontData.js` consume los DTOs en español y los adapta a las propiedades que usan las vistas. `localStorage` conserva solamente la sesión (`sake_auth`) y el carrito temporal (`cart`); catálogo, categorías, usuarios y boletas no se simulan allí.
+La capa `interfaz/datos/DatosTienda.js` consume los DTOs en español y los adapta a las propiedades que usan las vistas. `localStorage` conserva solamente la sesión (`sake_auth`) y el carrito temporal (`cart`); catálogo, categorías, usuarios y boletas no se simulan allí.
 
 | Endpoint | Pantalla/flujo actual | Cómo se usa |
 |---|---|---|
@@ -378,7 +378,7 @@ La capa `src/data/storefrontData.js` consume los DTOs en español y los adapta a
 | `DELETE /api/v1/usuarios/{id}` | API disponible; el panel actual no presenta botón de eliminación | Operación administrativa disponible desde API/Swagger. |
 | `GET /api/v1/boletas` | Panel ADMIN/VENDEDOR → Boletas; CLIENTE → Mis compras | El backend devuelve todas a ADMIN/VENDEDOR y solo propias a CLIENTE. |
 | `GET /api/v1/boletas/{id}` | Confirmación de compra si se vuelve a cargar la página; consulta individual disponible | Recupera la boleta por ID respetando la propiedad del cliente. El panel de boletas usa la lista ya cargada para abrir el detalle. |
-| `POST /api/v1/boletas` | Checkout de CLIENTE | Envía únicamente `usuarioId`, `productoId` y `cantidad`; la respuesta contiene precios y total calculados por servidor. |
+| `POST /api/v1/boletas` | Finalizar la compra como CLIENTE | Envía únicamente `usuarioId`, `productoId` y `cantidad`; la respuesta contiene precios y total calculados por servidor. |
 | `PUT /api/v1/boletas/{id}` | API disponible; el panel actual consulta boletas, no las edita | Actualización administrativa disponible desde API/Swagger. |
 | `DELETE /api/v1/boletas/{id}` | API disponible; el panel actual consulta boletas, no las elimina | Eliminación administrativa disponible desde API/Swagger; restaura stock cuando corresponde. |
 
@@ -386,7 +386,7 @@ La capa `src/data/storefrontData.js` consume los DTOs en español y los adapta a
 
 1. La tienda consulta `GET /api/v1/productos` y presenta el catálogo. El cliente agrega al carrito; el carrito se guarda temporalmente en el navegador.
 2. Para pagar, el cliente inicia sesión. El frontend envía su token y, si era necesario, vuelve al checkout tras el login.
-3. Checkout envía `POST /api/v1/boletas` con el ID de cliente y las cantidades. No envía precios.
+3. La pantalla para finalizar la compra envía `POST /api/v1/boletas` con el ID de cliente y las cantidades. No envía precios.
 4. El backend valida usuario y productos, obtiene precios actuales de MySQL, revisa y descuenta stock, calcula subtotales/total y persiste boleta y detalles.
 5. El frontend muestra la respuesta emitida por el servidor y actualiza el catálogo. Si el servidor falla, muestra el error y no simula una compra.
 
@@ -415,7 +415,7 @@ Las pruebas cubren autenticación y refresh, cálculo de boletas y stock, permis
 > **Captura 3 — Catálogo público:** pegar una imagen del catálogo cargado desde el backend sin iniciar sesión.  
 > **Nota:** mostrar productos e imágenes.
 
-> **Captura 4 — Checkout y boleta:** pegar imágenes del resumen de checkout y de la boleta creada.  
+> **Captura 4 — Compra y boleta:** pegar imágenes del resumen de compra y de la boleta creada.
 > **Nota:** señalar que el total se calcula en el servidor.
 
 > **Captura 5 — Panel ADMIN:** pegar una imagen del panel con las opciones de administración.  

@@ -1,4 +1,4 @@
-import PremiumFragranceCard from "../components/storefront/PremiumFragranceCard.jsx";
+import PremiumFragranceCard from "../componentes/escaparate/TarjetaPerfumePremium.jsx";
 
 const limitedEditions = [
   {

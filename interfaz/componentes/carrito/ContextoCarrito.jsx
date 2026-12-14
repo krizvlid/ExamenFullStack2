@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { getProductStockCode, products, useStoreData } from "../../data/storefrontData.js";
+import { getProductStockCode, products, useStoreData } from "../../datos/DatosTienda.js";
 
 const CartContext = createContext(null);
 

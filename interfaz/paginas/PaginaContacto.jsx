@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { api } from "../api.js";
+import { api } from "../servicioApi.js";
 
 export default function ContactPage() {
   const [message, setMessage] = useState("");

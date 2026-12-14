@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import PerfumeArtwork from "./PerfumeArtwork.jsx";
-import { formatPrice, imageUrl } from "../../data/storefrontData.js";
+import PerfumeArtwork from "./IlustracionPerfume.jsx";
+import { formatPrice, imageUrl } from "../../datos/DatosTienda.js";
 
 export default function PremiumFragranceCard({ product, index, collection }) {
   const reference = String(index + 1).padStart(2, "0");

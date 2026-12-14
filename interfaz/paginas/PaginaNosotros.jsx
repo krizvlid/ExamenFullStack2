@@ -1,5 +1,5 @@
-import PremiumFragranceCard from "../components/storefront/PremiumFragranceCard.jsx";
-import { products, useStoreData } from "../data/storefrontData.js";
+import PremiumFragranceCard from "../componentes/escaparate/TarjetaPerfumePremium.jsx";
+import { products, useStoreData } from "../datos/DatosTienda.js";
 
 const houseCreations = [
   {

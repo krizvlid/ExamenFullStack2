@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link, Navigate, NavLink, useLocation, useNavigate } from "react-router-dom";
-import "../components/admin/admin.css";
-import { formatPrice, listRecords, useStoreData } from "../data/storefrontData.js";
-import { useAuth } from "../auth/AuthContext.jsx";
-import PerfumeArtwork from "../components/storefront/PerfumeArtwork.jsx";
+import "../componentes/administracion/administracion.css";
+import { formatPrice, listRecords, useStoreData } from "../datos/DatosTienda.js";
+import { useAuth } from "../autenticacion/ContextoAutenticacion.jsx";
+import PerfumeArtwork from "../componentes/escaparate/IlustracionPerfume.jsx";
 
 export default function CustomerProfilePage() {
   const { loading, error: dataError } = useStoreData(["ordenes"]);
@@ -71,7 +71,7 @@ export default function CustomerProfilePage() {
         </section>
       </>
       : <>
-        <div className="admin-page-heading"><div><h1>Dashboard</h1><p>Resumen de tu cuenta y actividad.</p></div></div>
+        <div className="admin-page-heading"><div><h1>Resumen</h1><p>Resumen de tu cuenta y actividad.</p></div></div>
         <div className="row g-3">
           <div className="col-6 col-xl-4"><div className="admin-stat"><span>Compras realizadas</span><strong>{orders.length}</strong></div></div>
           <div className="col-6 col-xl-4"><div className="admin-stat"><span>Total de compras</span><strong>{formatPrice(totalSpent)}</strong></div></div>
@@ -86,7 +86,7 @@ export default function CustomerProfilePage() {
         <span>CASA NÉROLI<small>Mi cuenta</small></span>
       </Link>
       <nav className="admin-nav" aria-label="Mi cuenta">
-        <NavLink className={({ isActive }) => `admin-nav__link${isActive ? " is-active" : ""}`} to="/tienda/perfil" end><span aria-hidden="true">⌂</span>Dashboard</NavLink>
+        <NavLink className={({ isActive }) => `admin-nav__link${isActive ? " is-active" : ""}`} to="/tienda/perfil" end><span aria-hidden="true">⌂</span>Resumen</NavLink>
         <NavLink className={({ isActive }) => `admin-nav__link${isActive ? " is-active" : ""}`} to="/tienda/perfil/datos"><span aria-hidden="true">◎</span>Mi perfil</NavLink>
         <NavLink className={({ isActive }) => `admin-nav__link${isActive ? " is-active" : ""}`} to="/tienda/perfil/compras"><span aria-hidden="true">▤</span>Mis compras</NavLink>
         <Link className="admin-nav__link" to="/carrito"><span aria-hidden="true">◇</span>Mi cesta</Link>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useAuth } from "../auth/AuthContext.jsx";
-import GoogleSignInButton from "../components/auth/GoogleSignInButton.jsx";
+import { useAuth } from "../autenticacion/ContextoAutenticacion.jsx";
+import GoogleSignInButton from "../componentes/autenticacion/BotonAccesoGoogle.jsx";
 
 export default function LoginPage({ googleClientId } = {}) {
   const [error, setError] = useState("");

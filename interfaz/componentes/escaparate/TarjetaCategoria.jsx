@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import PerfumeArtwork from "./PerfumeArtwork.jsx";
+import PerfumeArtwork from "./IlustracionPerfume.jsx";
 
 export default function CategoryCard({ category }) {
   return (

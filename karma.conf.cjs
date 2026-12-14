@@ -22,12 +22,12 @@ module.exports = function configureKarma(config) {
     basePath: "",
     frameworks: ["jasmine"],
     files: [
-      "tests/storefrontData.test.js",
-      "tests/components.test.jsx",
+      "pruebas/datosTienda.pruebas.js",
+      "pruebas/componentes.pruebas.jsx",
     ],
     preprocessors: {
-      "tests/storefrontData.test.js": ["webpack"],
-      "tests/components.test.jsx": ["webpack"],
+      "pruebas/datosTienda.pruebas.js": ["webpack"],
+      "pruebas/componentes.pruebas.jsx": ["webpack"],
     },
     webpack: {
       mode: "development",
@@ -47,7 +47,7 @@ module.exports = function configureKarma(config) {
                 ["@babel/preset-react", { runtime: "automatic" }],
               ],
               plugins: [["istanbul", {
-                exclude: ["**/tests/**", "**/*.test.js", "**/*.test.jsx"],
+                exclude: ["**/pruebas/**", "**/*.pruebas.js", "**/*.pruebas.jsx"],
               }]],
             },
           },
@@ -64,7 +64,7 @@ module.exports = function configureKarma(config) {
     reporters: ["dots", "coverage"],
     coverageReporter: {
       dir: "coverage",
-      include: ["src/**/*.js", "src/**/*.jsx"],
+      include: ["interfaz/**/*.js", "interfaz/**/*.jsx"],
       exclude: ["**/node_modules/**"],
       reporters: [
         { type: "html", subdir: "html" },

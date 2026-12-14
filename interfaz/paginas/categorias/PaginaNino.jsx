@@ -1,4 +1,4 @@
-import CategoryCatalogPage from "../CategoryCatalogPage.jsx";
+import CategoryCatalogPage from "../PaginaCatalogoCategoria.jsx";
 
 export default function NinoPage() {
   return <CategoryCatalogPage categoryId="ninos" />;

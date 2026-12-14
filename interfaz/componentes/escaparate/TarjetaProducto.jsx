@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { formatPrice, getStorefrontImage, imageUrl } from "../../data/storefrontData.js";
-import PerfumeArtwork from "./PerfumeArtwork.jsx";
+import { formatPrice, getStorefrontImage, imageUrl } from "../../datos/DatosTienda.js";
+import PerfumeArtwork from "./IlustracionPerfume.jsx";
 
 export default function ProductCard({ product }) {
   const image = getStorefrontImage(product);

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { articles } from "../data/storefrontData.js";
+import { articles } from "../datos/DatosTienda.js";
 
 export default function BlogsPage() {
   return (

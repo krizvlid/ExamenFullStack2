@@ -1,5 +1,5 @@
 import { Outlet } from "react-router-dom";
-import StoreNavbar from "./StoreNavbar.jsx";
+import StoreNavbar from "./NavegacionTienda.jsx";
 import { useLocation } from "react-router-dom";
 import { Link } from "react-router-dom";
 

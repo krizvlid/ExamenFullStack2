@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { api } from "../api.js";
+import { api } from "../servicioApi.js";
 
 const publicCollections = ["productos", "categorias"];
 const endpoints = {
@@ -118,7 +118,7 @@ function mapCollection(collection, response) {
     usuarios: mapUser,
   }[collection];
   if (!mapper) throw new Error(`Colección no reconocida: ${collection}`);
-  if (!Array.isArray(response)) throw new TypeError(`El backend devolvió una lista inválida para ${collection}.`);
+  if (!Array.isArray(response)) throw new TypeError(`El servidor devolvió una lista inválida para ${collection}.`);
   return response.map(mapper);
 }
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useCart } from "../cart/CartContext.jsx";
-import { useAuth } from "../../auth/AuthContext.jsx";
+import { useCart } from "../carrito/ContextoCarrito.jsx";
+import { useAuth } from "../../autenticacion/ContextoAutenticacion.jsx";
 
 export default function StoreNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);

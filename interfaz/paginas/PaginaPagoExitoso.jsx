@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { api } from "../api.js";
-import { formatPrice, refreshCollection } from "../data/storefrontData.js";
-import { useCart } from "../components/cart/CartContext.jsx";
+import { api } from "../servicioApi.js";
+import { formatPrice, refreshCollection } from "../datos/DatosTienda.js";
+import { useCart } from "../componentes/carrito/ContextoCarrito.jsx";
 
 export default function PaymentSuccessPage() {
   const [searchParams] = useSearchParams();

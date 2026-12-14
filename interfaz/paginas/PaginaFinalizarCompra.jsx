@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { api } from "../api.js";
-import { useAuth } from "../auth/AuthContext.jsx";
-import { useCart } from "../components/cart/CartContext.jsx";
-import { formatPrice } from "../data/storefrontData.js";
-import PerfumeArtwork from "../components/storefront/PerfumeArtwork.jsx";
+import { api } from "../servicioApi.js";
+import { useAuth } from "../autenticacion/ContextoAutenticacion.jsx";
+import { useCart } from "../componentes/carrito/ContextoCarrito.jsx";
+import { formatPrice } from "../datos/DatosTienda.js";
+import PerfumeArtwork from "../componentes/escaparate/IlustracionPerfume.jsx";
 
 export default function CheckoutPage() {
   const { cart, total, storageError } = useCart();
@@ -60,7 +60,7 @@ export default function CheckoutPage() {
 
   return (
     <section className="page-shell">
-      <span className="eyebrow">Checkout</span>
+      <span className="eyebrow">Finalizar compra</span>
       <h1 className="store-page-title">Confirmar tu compra.</h1>
       {storageError && <p className="form-error" role="alert">{storageError}</p>}
       {cart.length === 0 ? (

@@ -11,8 +11,8 @@ import {
   products,
   updateRecord,
   useStoreData,
-} from "../../data/storefrontData.js";
-import { useAuth } from "../../auth/AuthContext.jsx";
+} from "../../datos/DatosTienda.js";
+import { useAuth } from "../../autenticacion/ContextoAutenticacion.jsx";
 
 const lowStockLimit = 5;
 
@@ -86,7 +86,7 @@ export function AdminDashboardPage() {
   const sales = orders.reduce((sum, order) => sum + Number(order.total || 0), 0);
 
   return <>
-    <PageHeading title="Dashboard" description="Resumen general de la tienda." />
+    <PageHeading title="Panel" description="Resumen general de la tienda." />
     <div className="row g-3 mb-4">
       <div className="col-6 col-xl-3"><Stat label="Productos" value={products.length} /></div>
       <div className="col-6 col-xl-3"><Stat label="Órdenes" value={orders.length} /></div>
@@ -413,7 +413,7 @@ export function UserFormPage() {
   }
   if (id && !user) return <><PageHeading title="Editar usuario" /><div className="admin-card"><EmptyTable>No se encontró el usuario.</EmptyTable></div></>;
   return <>
-    <PageHeading title={id ? "Editar usuario" : "Nuevo usuario"} description={id ? "Deja la contraseña vacía para conservarla." : "La contraseña se encripta en el backend."} />
+    <PageHeading title={id ? "Editar usuario" : "Nuevo usuario"} description={id ? "Deja la contraseña vacía para conservarla." : "La contraseña se encripta en el servidor."} />
     <form className="admin-form" onSubmit={saveUser}>
       <Notice error={error} />
       <div className="mb-3"><label className="form-label" htmlFor="user-name">Nombre completo</label><input className="form-control" id="user-name" name="nombre" defaultValue={user?.nombre ?? ""} required /></div>
@@ -445,7 +445,7 @@ export function ReportsPage() {
   const revenue = orders.reduce((sum, order) => sum + Number(order.total || 0), 0);
   const average = orders.length ? revenue / orders.length : 0;
   return <>
-    <PageHeading title="Reportes" description="Indicadores calculados a partir de boletas registradas en el backend." />
+    <PageHeading title="Reportes" description="Indicadores calculados a partir de boletas registradas en el servidor." />
     <div className="row g-3 mb-4"><div className="col-sm-6 col-xl-3"><Stat label="Ventas" value={formatPrice(revenue)} /></div><div className="col-sm-6 col-xl-3"><Stat label="Órdenes" value={orders.length} /></div><div className="col-sm-6 col-xl-3"><Stat label="Ticket promedio" value={formatPrice(Math.round(average))} /></div><div className="col-sm-6 col-xl-3"><Stat label="Productos" value={products.length} /></div></div>
     <section className="admin-card"><h2 className="h5">Últimas órdenes</h2><OrderTable orders={[...orders].reverse().slice(0, 10)} /></section>
   </>;

@@ -43,7 +43,7 @@ export function getSession() {
 
 export function saveSession(tokens) {
   if (!tokens?.accessToken || !tokens?.refreshToken || !tokens?.usuario) {
-    throw new ApiError("El backend devolvió una sesión incompleta.");
+    throw new ApiError("El servidor devolvió una sesión incompleta.");
   }
   const session = {
     accessToken: tokens.accessToken,
@@ -101,7 +101,7 @@ async function refreshSession() {
           body: JSON.stringify({ refreshToken: session.refreshToken }),
         });
       } catch {
-        throw new ApiError("No se pudo conectar con el backend para renovar la sesión.");
+        throw new ApiError("No se pudo conectar con el servidor para renovar la sesión.");
       }
       const body = await readResponse(response);
       if (!response.ok) throw errorFromResponse(response, body);
@@ -131,7 +131,7 @@ async function request(path, { method = "GET", body, headers = {}, retry = true 
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
   } catch {
-    throw new ApiError("No se pudo conectar con el backend. Comprueba que esté ejecutándose y vuelve a intentar.");
+    throw new ApiError("No se pudo conectar con el servidor. Comprueba que esté ejecutándose y vuelve a intentar.");
   }
 
   if (response.status === 401 && retry && session?.refreshToken && !publicRequest) {

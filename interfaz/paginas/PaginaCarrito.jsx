@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useCart } from "../components/cart/CartContext.jsx";
-import { formatPrice } from "../data/storefrontData.js";
-import PerfumeArtwork from "../components/storefront/PerfumeArtwork.jsx";
+import { useCart } from "../componentes/carrito/ContextoCarrito.jsx";
+import { formatPrice } from "../datos/DatosTienda.js";
+import PerfumeArtwork from "../componentes/escaparate/IlustracionPerfume.jsx";
 
 export default function CartPage() {
   const { cart, total, storageError, updateQuantity, removeItem } = useCart();

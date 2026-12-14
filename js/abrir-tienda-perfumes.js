@@ -9,7 +9,7 @@
         "blog-detalle.html": "/tienda/blogs",
         "contacto.html": "/tienda/contacto",
         "carrito.html": "/carrito",
-        "checkout.html": "/tienda/checkout"
+        "finalizar-compra.html": "/tienda/checkout"
     };
     const destination = destinations[page];
 

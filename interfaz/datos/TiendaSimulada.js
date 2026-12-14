@@ -4,4 +4,4 @@ export {
   getRecord,
   listRecords,
   updateRecord,
-} from "./storefrontData.js";
+} from "./DatosTienda.js";

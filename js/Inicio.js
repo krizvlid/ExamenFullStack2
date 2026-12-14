@@ -21,9 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
             linkAuth.href = 'perfil.html';
             linkAuth.onclick = null;
         } else {
-            // Usuario no autenticado: enlace normal a Login.html
+            // Usuario no autenticado: enlace normal a iniciar-sesion.html
             linkAuth.textContent = 'INICIAR SESIÓN';
-            linkAuth.href = 'Login.html';
+            linkAuth.href = 'iniciar-sesion.html';
             linkAuth.onclick = null; // Quita la función de cerrar sesión
         }
     }
@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 alert('Procesando compra para: ' + sesionActiva.correo);
             } else {
                 alert('Debes iniciar sesión para procesar tu pago.');
-                window.location.href = 'Login.html';
+                window.location.href = 'iniciar-sesion.html';
             }
         });
     }

@@ -1,7 +1,7 @@
 import { Link, useSearchParams } from "react-router-dom";
-import ProductCard from "../components/storefront/ProductCard.jsx";
-import PerfumeArtwork from "../components/storefront/PerfumeArtwork.jsx";
-import { categories, isStorefrontCategory, isStorefrontProduct, limitCategoryProducts, products, useStoreData } from "../data/storefrontData.js";
+import ProductCard from "../componentes/escaparate/TarjetaProducto.jsx";
+import PerfumeArtwork from "../componentes/escaparate/IlustracionPerfume.jsx";
+import { categories, isStorefrontCategory, isStorefrontProduct, limitCategoryProducts, products, useStoreData } from "../datos/DatosTienda.js";
 
 export default function ProductsPage() {
   useStoreData();

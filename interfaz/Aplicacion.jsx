@@ -1,31 +1,31 @@
 import { useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
-import StoreLayout from "./components/layout/StoreLayout.jsx";
-import HomePage from "./pages/HomePage.jsx";
-import ProductsPage from "./pages/ProductsPage.jsx";
-import CategoryCatalogPage from "./pages/CategoryCatalogPage.jsx";
-import MujerPage from "./pages/categorias/MujerPage.jsx";
-import HombrePage from "./pages/categorias/HombrePage.jsx";
-import NinoPage from "./pages/categorias/NinoPage.jsx";
-import ProductDetailPage from "./pages/ProductDetailPage.jsx";
-import CategoriesPage from "./pages/CategoriesPage.jsx";
-import OffersPage from "./pages/OffersPage.jsx";
-import RegisterPage from "./pages/RegisterPage.jsx";
-import LoginPage from "./pages/LoginPage.jsx";
-import AboutPage from "./pages/AboutPage.jsx";
-import BlogsPage from "./pages/BlogsPage.jsx";
-import BlogDetailPage from "./pages/BlogDetailPage.jsx";
-import ContactPage from "./pages/ContactPage.jsx";
-import PlaceholderPage from "./pages/PlaceholderPage.jsx";
-import CartPage from "./pages/CartPage.jsx";
-import CheckoutPage from "./pages/CheckoutPage.jsx";
-import PaymentSuccessPage from "./pages/PaymentSuccessPage.jsx";
-import PaymentErrorPage from "./pages/PaymentErrorPage.jsx";
-import CustomerProfilePage from "./pages/CustomerProfilePage.jsx";
-import ProtectedRoute from "./components/cart/ProtectedRoute.jsx";
-import AdminRoute from "./components/admin/AdminRoute.jsx";
-import AdminLayout from "./components/admin/AdminLayout.jsx";
-import ContactMessagesPage from "./pages/admin/ContactMessagesPage.jsx";
+import StoreLayout from "./componentes/estructura/DisposicionTienda.jsx";
+import HomePage from "./paginas/PaginaInicio.jsx";
+import ProductsPage from "./paginas/PaginaProductos.jsx";
+import CategoryCatalogPage from "./paginas/PaginaCatalogoCategoria.jsx";
+import MujerPage from "./paginas/categorias/PaginaMujer.jsx";
+import HombrePage from "./paginas/categorias/PaginaHombre.jsx";
+import NinoPage from "./paginas/categorias/PaginaNino.jsx";
+import ProductDetailPage from "./paginas/PaginaDetalleProducto.jsx";
+import CategoriesPage from "./paginas/PaginaCategorias.jsx";
+import OffersPage from "./paginas/PaginaOfertas.jsx";
+import RegisterPage from "./paginas/PaginaRegistro.jsx";
+import LoginPage from "./paginas/PaginaInicioSesion.jsx";
+import AboutPage from "./paginas/PaginaNosotros.jsx";
+import BlogsPage from "./paginas/PaginaBlogs.jsx";
+import BlogDetailPage from "./paginas/PaginaDetalleBlog.jsx";
+import ContactPage from "./paginas/PaginaContacto.jsx";
+import PlaceholderPage from "./paginas/PaginaNoEncontrada.jsx";
+import CartPage from "./paginas/PaginaCarrito.jsx";
+import CheckoutPage from "./paginas/PaginaFinalizarCompra.jsx";
+import PaymentSuccessPage from "./paginas/PaginaPagoExitoso.jsx";
+import PaymentErrorPage from "./paginas/PaginaErrorPago.jsx";
+import CustomerProfilePage from "./paginas/PaginaPerfilCliente.jsx";
+import ProtectedRoute from "./componentes/carrito/RutaProtegida.jsx";
+import AdminRoute from "./componentes/administracion/RutaAdministracion.jsx";
+import AdminLayout from "./componentes/administracion/DisposicionAdministracion.jsx";
+import ContactMessagesPage from "./paginas/administracion/PaginaMensajesContacto.jsx";
 import {
   AdminDashboardPage,
   AdminProfilePage,
@@ -42,14 +42,14 @@ import {
   ReportsPage,
   UserFormPage,
   UsersPage,
-} from "./pages/admin/AdminPages.jsx";
+} from "./paginas/administracion/PaginasAdministracion.jsx";
 
 export default function App() {
   const [dataError, setDataError] = useState("");
 
   useEffect(() => {
     function showDataError(event) {
-      setDataError(String(event.detail || "No se pudieron cargar los datos del backend."));
+      setDataError(String(event.detail || "No se pudieron cargar los datos del servidor."));
     }
     window.addEventListener("sake:data-error", showDataError);
     return () => window.removeEventListener("sake:data-error", showDataError);

@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
-import ProductCard from "../components/storefront/ProductCard.jsx";
-import { categories, isStorefrontCategory, isStorefrontProduct, limitCategoryProducts, products, useStoreData } from "../data/storefrontData.js";
+import ProductCard from "../componentes/escaparate/TarjetaProducto.jsx";
+import { categories, isStorefrontCategory, isStorefrontProduct, limitCategoryProducts, products, useStoreData } from "../datos/DatosTienda.js";
 
 const categoryAliases = {
   ninos: "ninos",

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { useCart } from "../components/cart/CartContext.jsx";
+import { useCart } from "../componentes/carrito/ContextoCarrito.jsx";
 import {
   formatPrice,
   defaultProductDescription,
@@ -12,8 +12,8 @@ import {
   isStorefrontProduct,
   products,
   useStoreData,
-} from "../data/storefrontData.js";
-import PerfumeArtwork from "../components/storefront/PerfumeArtwork.jsx";
+} from "../datos/DatosTienda.js";
+import PerfumeArtwork from "../componentes/escaparate/IlustracionPerfume.jsx";
 
 export default function ProductDetailPage() {
   const { loading, error } = useStoreData();

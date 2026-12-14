@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { api, clearSession, getSession, saveSession } from "../api.js";
+import { api, clearSession, getSession, saveSession } from "../servicioApi.js";
 
 const AuthContext = createContext(null);
 

@@ -1,22 +1,22 @@
 import { act } from "react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { AuthProvider } from "../src/auth/AuthContext.jsx";
-import { ApiError, api, getSession, saveSession } from "../src/api.js";
-import { articles } from "../src/data/storefrontData.js";
-import AdminRoute from "../src/components/admin/AdminRoute.jsx";
-import { CartProvider } from "../src/components/cart/CartContext.jsx";
-import StoreNavbar from "../src/components/layout/StoreNavbar.jsx";
-import ProtectedRoute from "../src/components/cart/ProtectedRoute.jsx";
-import StoreLayout from "../src/components/layout/StoreLayout.jsx";
-import ProductCard from "../src/components/storefront/ProductCard.jsx";
-import BlogDetailPage from "../src/pages/BlogDetailPage.jsx";
-import BlogsPage from "../src/pages/BlogsPage.jsx";
-import AboutPage from "../src/pages/AboutPage.jsx";
-import CheckoutPage from "../src/pages/CheckoutPage.jsx";
-import HomePage from "../src/pages/HomePage.jsx";
-import LoginPage from "../src/pages/LoginPage.jsx";
-import ProductDetailPage from "../src/pages/ProductDetailPage.jsx";
-import { cleanUp, render, setFieldValue, submit } from "./testHelpers.js";
+import { AuthProvider } from "../interfaz/autenticacion/ContextoAutenticacion.jsx";
+import { ApiError, api, getSession, saveSession } from "../interfaz/servicioApi.js";
+import { articles } from "../interfaz/datos/DatosTienda.js";
+import AdminRoute from "../interfaz/componentes/administracion/RutaAdministracion.jsx";
+import { CartProvider } from "../interfaz/componentes/carrito/ContextoCarrito.jsx";
+import StoreNavbar from "../interfaz/componentes/estructura/NavegacionTienda.jsx";
+import ProtectedRoute from "../interfaz/componentes/carrito/RutaProtegida.jsx";
+import StoreLayout from "../interfaz/componentes/estructura/DisposicionTienda.jsx";
+import ProductCard from "../interfaz/componentes/escaparate/TarjetaProducto.jsx";
+import BlogDetailPage from "../interfaz/paginas/PaginaDetalleBlog.jsx";
+import BlogsPage from "../interfaz/paginas/PaginaBlogs.jsx";
+import AboutPage from "../interfaz/paginas/PaginaNosotros.jsx";
+import CheckoutPage from "../interfaz/paginas/PaginaFinalizarCompra.jsx";
+import HomePage from "../interfaz/paginas/PaginaInicio.jsx";
+import LoginPage from "../interfaz/paginas/PaginaInicioSesion.jsx";
+import ProductDetailPage from "../interfaz/paginas/PaginaDetalleProducto.jsx";
+import { cleanUp, render, setFieldValue, submit } from "./ayudantesPrueba.js";
 
 function response(status, payload) {
   return {
@@ -265,7 +265,7 @@ describe("inicio de sesión con Google", () => {
     const container = await render(withAuth(
       <Routes>
         <Route path="/tienda/login" element={<LoginPage googleClientId="test-client-id" />} />
-        <Route path="/tienda/checkout" element={<p>Checkout CLIENTE</p>} />
+        <Route path="/tienda/checkout" element={<p>Finalizar compra CLIENTE</p>} />
         <Route path="/" element={<p>Tienda</p>} />
       </Routes>,
       { pathname: "/tienda/login", state: { from: "/tienda/checkout" } },
@@ -276,7 +276,7 @@ describe("inicio de sesión con Google", () => {
 
     expect(String(fetchSpy.calls.mostRecent().args[0])).toBe("/api/v1/auth/google");
     expect(JSON.parse(fetchSpy.calls.mostRecent().args[1].body)).toEqual({ credential: "google-id-token" });
-    expect(container.textContent).toContain("Checkout CLIENTE");
+    expect(container.textContent).toContain("Finalizar compra CLIENTE");
   });
 });
 
@@ -324,7 +324,7 @@ describe("autenticación y rutas por rol", () => {
       <Routes>
         <Route path="/tienda/login" element={<LoginPage />} />
         <Route path="/admin" element={<p>Panel ADMIN</p>} />
-        <Route path="/tienda/checkout" element={<p>Checkout</p>} />
+        <Route path="/tienda/checkout" element={<p>Finalizar compra</p>} />
       </Routes>,
       initialEntry,
     ));
@@ -343,7 +343,7 @@ describe("autenticación y rutas por rol", () => {
     expect(container.textContent).toContain("Panel ADMIN");
   });
 
-  it("devuelve al checkout al iniciar sesión como CLIENTE", async () => {
+  it("devuelve a finalizar la compra al iniciar sesión como CLIENTE", async () => {
     spyOn(window, "fetch").and.resolveTo(response(200, {
       accessToken: "client-access",
       refreshToken: "client-refresh",
@@ -352,7 +352,7 @@ describe("autenticación y rutas por rol", () => {
     const container = await render(withAuth(
       <Routes>
         <Route path="/tienda/login" element={<LoginPage />} />
-        <Route path="/tienda/checkout" element={<p>Checkout CLIENTE</p>} />
+        <Route path="/tienda/checkout" element={<p>Finalizar compra CLIENTE</p>} />
         <Route path="/" element={<p>Tienda</p>} />
       </Routes>,
       { pathname: "/tienda/login", state: { from: "/tienda/checkout" } },
@@ -362,10 +362,10 @@ describe("autenticación y rutas por rol", () => {
 
     await submit(container.querySelector("form"));
 
-    expect(container.textContent).toContain("Checkout CLIENTE");
+    expect(container.textContent).toContain("Finalizar compra CLIENTE");
   });
 
-  it("muestra errores de autenticación devueltos por el backend", async () => {
+  it("muestra errores de autenticación devueltos por el servidor", async () => {
     spyOn(window, "fetch").and.resolveTo(response(401, { message: "Correo o contraseña incorrectos." }));
     const container = await render(withAuth(
       <Routes><Route path="/tienda/login" element={<LoginPage />} /></Routes>,
@@ -382,38 +382,38 @@ describe("autenticación y rutas por rol", () => {
   it("redirige a login si se intenta abrir una ruta protegida sin sesión", async () => {
     const container = await render(withAuth(
       <Routes>
-        <Route element={<ProtectedRoute />}><Route path="/checkout" element={<p>Checkout</p>} /></Route>
-        <Route path="/tienda/login" element={<p>Login requerido</p>} />
+        <Route element={<ProtectedRoute />}><Route path="/checkout" element={<p>Finalizar compra</p>} /></Route>
+        <Route path="/tienda/login" element={<p>Inicio de sesión requerido</p>} />
       </Routes>,
       "/checkout",
     ));
 
-    expect(container.textContent).toContain("Login requerido");
-    expect(container.textContent).not.toContain("Checkout");
+    expect(container.textContent).toContain("Inicio de sesión requerido");
+    expect(container.textContent).not.toContain("Finalizar compra");
   });
 
-  it("permite el checkout a CLIENTE y lo niega a VENDEDOR", async () => {
+  it("permite finalizar la compra a CLIENTE y lo niega a VENDEDOR", async () => {
     saveSession(session("CLIENTE"));
     const customer = await render(withAuth(
       <Routes>
-        <Route element={<ProtectedRoute />}><Route path="/checkout" element={<p>Checkout CLIENTE</p>} /></Route>
+        <Route element={<ProtectedRoute />}><Route path="/checkout" element={<p>Finalizar compra CLIENTE</p>} /></Route>
         <Route path="/" element={<p>Tienda</p>} />
       </Routes>,
       "/checkout",
     ));
-    expect(customer.textContent).toContain("Checkout CLIENTE");
+    expect(customer.textContent).toContain("Finalizar compra CLIENTE");
     await cleanUp();
 
     saveSession(session("VENDEDOR"));
     const seller = await render(withAuth(
       <Routes>
-        <Route element={<ProtectedRoute />}><Route path="/checkout" element={<p>Checkout CLIENTE</p>} /></Route>
+        <Route element={<ProtectedRoute />}><Route path="/checkout" element={<p>Finalizar compra CLIENTE</p>} /></Route>
         <Route path="/" element={<p>Tienda</p>} />
       </Routes>,
       "/checkout",
     ));
     expect(seller.textContent).toContain("Tienda");
-    expect(seller.textContent).not.toContain("Checkout CLIENTE");
+    expect(seller.textContent).not.toContain("Finalizar compra CLIENTE");
   });
 
   it("deja a VENDEDOR en la tienda pública al abrir la página", async () => {
@@ -563,8 +563,8 @@ describe("cliente central del API", () => {
   });
 });
 
-describe("emisión de boleta desde checkout", () => {
-  it("envía solo producto y cantidad; el precio lo determina el backend", async () => {
+describe("emisión de boleta al finalizar la compra", () => {
+  it("envía solo producto y cantidad; el precio lo determina el servidor", async () => {
     saveSession(session("CLIENTE"));
     localStorage.setItem("cart", JSON.stringify([{
       id: 12,

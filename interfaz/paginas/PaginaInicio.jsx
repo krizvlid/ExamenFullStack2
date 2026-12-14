@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import CategoryCard from "../components/storefront/CategoryCard.jsx";
-import { categories, isStorefrontCategory, useStoreData } from "../data/storefrontData.js";
+import CategoryCard from "../componentes/escaparate/TarjetaCategoria.jsx";
+import { categories, isStorefrontCategory, useStoreData } from "../datos/DatosTienda.js";
 
 const fragranceFamilies = [
   { number: "01", name: "Florales", notes: "Pétalos, luz suave y una elegancia que permanece." },

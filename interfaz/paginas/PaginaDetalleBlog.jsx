@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { articles } from "../data/storefrontData.js";
+import { articles } from "../datos/DatosTienda.js";
 
 export default function BlogDetailPage() {
   const { slug } = useParams();

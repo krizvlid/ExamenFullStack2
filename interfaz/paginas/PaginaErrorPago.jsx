@@ -18,7 +18,7 @@ export default function PaymentErrorPage() {
       <span className="eyebrow">Compra no confirmada</span>
       <h1 className="store-page-title">No se pudo completar la compra.</h1>
       <p>{message}</p>
-      <Link className="store-button payment-result__button" to="/tienda/checkout">Volver al checkout</Link>
+      <Link className="store-button payment-result__button" to="/tienda/checkout">Volver a finalizar la compra</Link>
     </section>
   );
 }

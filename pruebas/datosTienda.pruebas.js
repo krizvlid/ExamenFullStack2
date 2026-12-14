@@ -1,4 +1,4 @@
-import { getStorefrontImage, imageUrl, isStorefrontCategory, isStorefrontProduct, limitCategoryProducts } from "../src/data/storefrontData.js";
+import { getStorefrontImage, imageUrl, isStorefrontCategory, isStorefrontProduct, limitCategoryProducts } from "../interfaz/datos/DatosTienda.js";
 
 describe("cantidad de productos por familia", () => {
   const products = Array.from({ length: 10 }, (_, index) => ({ id: index + 1 }));

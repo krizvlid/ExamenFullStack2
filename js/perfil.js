@@ -13,7 +13,7 @@ function tarjetasGuardadasMarkup() {
 }
 
 if (!session || !session.logueado || !session.id) {
-    profilePanel.innerHTML = '<p class="profile-message">Debes iniciar sesión para ver tu perfil.</p><a class="profile-action" href="Login.html">Iniciar sesión</a>';
+    profilePanel.innerHTML = '<p class="profile-message">Debes iniciar sesión para ver tu perfil.</p><a class="profile-action" href="iniciar-sesion.html">Iniciar sesión</a>';
 } else {
     // 1. Obtener datos del usuario desde ms-usuarios (8081)
     fetch(`http://localhost:8081/api/usuarios/${session.id}`)

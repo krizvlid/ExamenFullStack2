@@ -1,5 +1,5 @@
-import CategoryCard from "../components/storefront/CategoryCard.jsx";
-import { categories, isStorefrontCategory, useStoreData } from "../data/storefrontData.js";
+import CategoryCard from "../componentes/escaparate/TarjetaCategoria.jsx";
+import { categories, isStorefrontCategory, useStoreData } from "../datos/DatosTienda.js";
 
 export default function CategoriesPage() {
   useStoreData();

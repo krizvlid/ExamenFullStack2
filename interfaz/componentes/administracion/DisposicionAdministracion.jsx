@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
-import { useAuth } from "../../auth/AuthContext.jsx";
-import "./admin.css";
+import { useAuth } from "../../autenticacion/ContextoAutenticacion.jsx";
+import "./administracion.css";
 
 const navigation = [
-  { label: "Dashboard", to: "/admin", end: true, icon: "⌂" },
+  { label: "Panel", to: "/admin", end: true, icon: "⌂" },
   { label: "Órdenes / Boletas", to: "/admin/ordenes", icon: "▤" },
   { label: "Mensajes", to: "/admin/contacto", icon: "✉" },
   { label: "Productos", to: "/admin/productos", icon: "◇" },

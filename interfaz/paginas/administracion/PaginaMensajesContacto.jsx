@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api } from "../../api.js";
+import { api } from "../../servicioApi.js";
 
 export default function ContactMessagesPage() {
   const [messages, setMessages] = useState(null);

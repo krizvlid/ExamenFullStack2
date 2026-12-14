@@ -1,12 +1,12 @@
-# README — Frontend SAKE D. BINKS
+# Guía de la interfaz — SAKE D. BINKS
 
-Aplicación React/Vite para la tienda y sus paneles. El frontend obtiene catálogo, categorías, usuarios y boletas desde la API Spring Boot; no incluye logins de demostración locales ni compras simuladas.
+Aplicación React/Vite para la tienda y sus paneles. La interfaz obtiene catálogo, categorías, usuarios y boletas desde la API Spring Boot; no incluye inicios de sesión de demostración locales ni compras simuladas.
 
 ## Requisitos
 
 - Node.js 18 o superior.
 - npm disponible como `npm.cmd` en PowerShell.
-- Backend activo en `http://localhost:8081` para cargar datos.
+- Servidor activo en `http://localhost:8081` para cargar datos.
 - Google Chrome o Microsoft Edge para Karma Headless.
 
 ## Instalación y configuración
@@ -28,7 +28,7 @@ npm.cmd run dev
 
 Abre `http://localhost:5173`. Detén el servidor con `Ctrl+C`.
 
-El backend permite CORS para `http://localhost:5173`. Si cambias el origen de Vite, debes ajustar la configuración CORS del backend.
+El servidor permite CORS para `http://localhost:5173`. Si cambias el origen de Vite, debes ajustar la configuración CORS del servidor.
 
 ## Compilar
 
@@ -40,22 +40,22 @@ El resultado queda en `dist/`. El build copia la carpeta `Imagenes/` a `dist/Ima
 
 ## Sesión y datos
 
-- `src/api.js` centraliza solicitudes, access token, refresh token, errores y reintentos.
+- `interfaz/servicioApi.js` centraliza solicitudes, tokens de acceso y renovación, errores y reintentos.
 - La sesión se conserva bajo `sake_auth` en `localStorage`.
 - El carrito temporal se conserva bajo `cart`.
-- Productos, categorías, usuarios y boletas se cargan desde el backend.
-- Si expira el access token, el cliente intenta renovar la sesión. Si el refresh falla, borra la sesión y dirige al login.
-- La tienda y el catálogo son públicos. Checkout requiere sesión de CLIENTE.
+- Productos, categorías, usuarios y boletas se cargan desde el servidor.
+- Si expira el token de acceso, el cliente intenta renovar la sesión. Si falla la renovación, borra la sesión y dirige al inicio de sesión.
+- La tienda y el catálogo son públicos. Finalizar la compra requiere una sesión de CLIENTE.
 
 ## Cuentas de prueba
 
-El frontend no trae claves demo locales. Las cuentas disponibles son creadas opcionalmente por el backend cuando `DEMO_USERS_ENABLED=true` y se establecen estas variables:
+La interfaz no trae claves de demostración locales. Las cuentas disponibles son creadas opcionalmente por el servidor cuando `DEMO_USERS_ENABLED=true` y se establecen estas variables:
 
 - `DEMO_ADMIN_PASSWORD` para `admin@sake.test`.
 - `DEMO_SELLER_PASSWORD` para `vendedor@sake.test`.
 - `DEMO_CUSTOMER_PASSWORD` para `cliente@sake.test`.
 
-Las contraseñas se definen por entorno, deben tener de 8 a 72 caracteres y no tienen valores predeterminados. Consulta [README Backend](./README_Backend.md) para configurarlas. No uses las credenciales `admin/123` o `cliente/123` que aparecen en documentación antigua del frontend; ya no corresponden al login actual.
+Las contraseñas se definen por entorno, deben tener de 8 a 72 caracteres y no tienen valores predeterminados. Consulta [Guía del servidor](./README_Backend.md) para configurarlas. No uses las credenciales `admin/123` o `cliente/123` que aparecen en documentación antigua; ya no corresponden al inicio de sesión actual.
 
 ## Pruebas
 

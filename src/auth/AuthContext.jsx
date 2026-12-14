@@ -33,6 +33,11 @@ export function AuthProvider({ children }) {
     return saveSession(tokens);
   }, []);
 
+  const signInWithGoogle = useCallback(async (credential) => {
+    const tokens = await api.post("/api/v1/auth/google", { credential });
+    return saveSession(tokens);
+  }, []);
+
   const register = useCallback((details) => api.post("/api/v1/auth/register", details), []);
 
   const signOut = useCallback(async () => {
@@ -53,9 +58,10 @@ export function AuthProvider({ children }) {
     session,
     user: session?.usuario ?? null,
     signIn,
+    signInWithGoogle,
     register,
     signOut,
-  }), [session, signIn, register, signOut]);
+  }), [session, signIn, signInWithGoogle, register, signOut]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

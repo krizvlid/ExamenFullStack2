@@ -35,6 +35,8 @@ class AuthServiceTest {
     private PasswordEncoder passwordEncoder;
     @Mock
     private JwtService jwtService;
+    @Mock
+    private GoogleIdentityVerifier googleIdentityVerifier;
     @InjectMocks
     private AuthService authService;
 
@@ -96,6 +98,45 @@ class AuthServiceTest {
         assertEquals(HttpStatus.CONFLICT, error.getStatus());
         verify(passwordEncoder, never()).encode(anyString());
         verify(usuarioRepository, never()).save(any());
+    }
+
+    @Test
+    void googleSignInCreatesClientAccountAndIssuesTokens() {
+        when(googleIdentityVerifier.verify("google-credential"))
+                .thenReturn(new GoogleIdentityVerifier.GoogleIdentity("Google Customer", "New@Example.com"));
+        when(usuarioRepository.findByCorreoForUpdate("new@example.com")).thenReturn(Optional.empty());
+        when(passwordEncoder.encode(anyString())).thenReturn("random-password-hash");
+        when(usuarioRepository.save(any(Usuario.class))).thenAnswer(invocation -> {
+            Usuario user = invocation.getArgument(0);
+            user.setId(11L);
+            return user;
+        });
+        when(jwtService.createAccessToken(any(Usuario.class))).thenReturn("google-access-token");
+
+        var response = authService.iniciarConGoogle("google-credential");
+
+        assertEquals("google-access-token", response.accessToken());
+        assertEquals("new@example.com", response.usuario().correo());
+        assertEquals("CLIENTE", response.usuario().rol());
+        verify(usuarioRepository).save(argThat(user -> user.getCorreo().equals("new@example.com")
+                && user.getRol() == Role.CLIENTE
+                && user.getPassword().equals("random-password-hash")));
+    }
+
+    @Test
+    void googleSignInReusesAnExistingClientAccount() {
+        Usuario existingUser = user();
+        when(googleIdentityVerifier.verify("google-credential"))
+                .thenReturn(new GoogleIdentityVerifier.GoogleIdentity("Customer", "CUSTOMER@SAKE.TEST"));
+        when(usuarioRepository.findByCorreoForUpdate("customer@sake.test")).thenReturn(Optional.of(existingUser));
+        when(jwtService.createAccessToken(existingUser)).thenReturn("existing-account-token");
+
+        var response = authService.iniciarConGoogle("google-credential");
+
+        assertEquals("existing-account-token", response.accessToken());
+        assertEquals(9L, response.usuario().id());
+        verify(usuarioRepository, never()).save(any());
+        verify(passwordEncoder, never()).encode(anyString());
     }
 
     @Test

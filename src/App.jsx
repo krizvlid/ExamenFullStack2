@@ -110,9 +110,9 @@ export default function App() {
         <Route path="tienda/blogs/:slug" element={<BlogDetailPage />} />
         <Route path="tienda/contacto" element={<ContactPage />} />
         <Route path="carrito" element={<CartPage />} />
+        <Route path="tienda/pago-correcto" element={<PaymentSuccessPage />} />
         <Route element={<ProtectedRoute allowedRoles={["CLIENTE"]} />}>
           <Route path="tienda/checkout" element={<CheckoutPage />} />
-          <Route path="tienda/pago-correcto" element={<PaymentSuccessPage />} />
         </Route>
         <Route path="tienda/pago-error" element={<PaymentErrorPage />} />
         <Route path="*" element={<PlaceholderPage />} />

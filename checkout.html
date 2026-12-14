@@ -13,8 +13,9 @@
         .checkout-panel input { width: 100%; border: 1px solid #ccc; padding: 13px; margin-bottom: 20px; font: inherit; }
         .checkout-panel input[readonly] { background: #f5f5f5; color: #555; }
         .checkout-panel select { width: 100%; border: 1px solid #ccc; padding: 13px; margin-bottom: 20px; font: inherit; background: #fff; }
-        .checkout-panel select { width: 100%; border: 1px solid #ccc; padding: 13px; margin-bottom: 20px; font: inherit; background: #fff; }
         .saved-data { margin: 0 0 24px; color: #666; font-size: .9rem; line-height: 1.5; }
+        .payment-method { border: 1px solid #ccc; padding: 16px; margin-top: 20px; line-height: 1.5; }
+        .payment-method p { margin: 0; }
         .checkout-button { width: 100%; padding: 15px; border: 0; background: #000; color: #fff; letter-spacing: 1px; cursor: pointer; }
         .checkout-summary { border-top: 1px solid #000; padding-top: 24px; }
         .checkout-summary p { display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 12px 0; }
@@ -38,9 +39,10 @@
                 <select id="address-choice" aria-label="Elegir dirección de entrega"></select>
                 <input id="checkout-address" required autocomplete="street-address" placeholder="Tu dirección de entrega" hidden>
                 <p class="saved-data" id="address-message">La dirección se guardará para tu próxima compra.</p>
-                <label for="card-choice">Tarjeta</label>
-                <select id="card-choice" aria-label="Elegir tarjeta"></select>
-                <input id="checkout-card" inputmode="numeric" minlength="12" maxlength="19" placeholder="1111 2222 3333 4444" required hidden>
+                <section class="payment-method" aria-label="Medio de pago">
+                    <strong>Pago seguro con Webpay Plus</strong>
+                    <p>Ingresarás los datos de pago directamente en Transbank. No guardamos los datos de tu tarjeta.</p>
+                </section>
                 <button class="checkout-button" type="submit" style="margin-top:22px">CONFIRMAR PEDIDO</button>
                 <p class="checkout-message" id="checkout-message" role="status"></p>
             </form>

@@ -33,11 +33,17 @@ public class AuthService {
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final GoogleIdentityVerifier googleIdentityVerifier;
 
-    public AuthService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder, JwtService jwtService) {
+    public AuthService(
+            UsuarioRepository usuarioRepository,
+            PasswordEncoder passwordEncoder,
+            JwtService jwtService,
+            GoogleIdentityVerifier googleIdentityVerifier) {
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
+        this.googleIdentityVerifier = googleIdentityVerifier;
     }
 
     public UsuarioResponse registrar(RegistroRequest request) {
@@ -59,6 +65,23 @@ public class AuthService {
                 .orElseThrow(this::invalidCredentials);
         if (!passwordEncoder.matches(request.password(), usuario.getPassword())) {
             throw invalidCredentials();
+        }
+        return emitirTokens(usuario);
+    }
+
+    public AuthResponse iniciarConGoogle(String credential) {
+        GoogleIdentityVerifier.GoogleIdentity identity = googleIdentityVerifier.verify(credential);
+        String correo = normalizeEmail(identity.email());
+        Usuario usuario = usuarioRepository.findByCorreoForUpdate(correo).orElseGet(() -> {
+            Usuario newUser = new Usuario();
+            newUser.setNombre(identity.name().trim().substring(0, Math.min(identity.name().trim().length(), 120)));
+            newUser.setCorreo(correo);
+            newUser.setPassword(passwordEncoder.encode(generateRefreshToken()));
+            newUser.setRol(Role.CLIENTE);
+            return usuarioRepository.save(newUser);
+        });
+        if (usuario.getRol() != Role.CLIENTE) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "Google solo puede iniciar sesión en cuentas de cliente.");
         }
         return emitirTokens(usuario);
     }

@@ -2692,3 +2692,36 @@ body,
   .perfume-footer > small { grid-column: 1; margin-top: 17px; }
   .store-data-alert { right: 12px; bottom: 12px; left: 12px; max-width: none; }
 }
+.google-signup {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.google-signup > div:first-child {
+  display: flex;
+  justify-content: center;
+  min-height: 40px;
+}
+
+.google-signup .login-links {
+  margin: 12px 0;
+  color: #666;
+  font-size: 0.8rem;
+}
+
+.google-signup__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: #777;
+  font-size: 0.75rem;
+}
+
+.google-signup__divider::before,
+.google-signup__divider::after {
+  flex: 1;
+  height: 1px;
+  background: #ddd;
+  content: "";
+}

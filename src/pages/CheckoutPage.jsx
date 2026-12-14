@@ -1,62 +1,59 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { api } from "../api.js";
 import { useAuth } from "../auth/AuthContext.jsx";
 import { useCart } from "../components/cart/CartContext.jsx";
-import { formatPrice, refreshCollection } from "../data/storefrontData.js";
+import { formatPrice } from "../data/storefrontData.js";
 import PerfumeArtwork from "../components/storefront/PerfumeArtwork.jsx";
 
 export default function CheckoutPage() {
-  const { cart, total, storageError, clearCart } = useCart();
+  const { cart, total, storageError } = useCart();
   const { user } = useAuth();
-  const navigate = useNavigate();
+  const [address, setAddress] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    Object.keys(localStorage)
+      .filter((key) => key.startsWith("sake_tarjetas_"))
+      .forEach((key) => localStorage.removeItem(key));
+  }, []);
 
   async function handleSubmit(event) {
     event.preventDefault();
     if (cart.length === 0) {
-      setError("Agrega productos antes de emitir la boleta.");
+      setError("Agrega productos antes de pagar.");
       return;
     }
 
     setError("");
     setBusy(true);
     try {
-      const receipt = await api.post("/api/v1/boletas", {
-        usuarioId: Number(user.id),
-        detalles: cart.map((item) => ({
+      const payment = await api.post("/api/v1/pagos/transbank", {
+        nombre: user.nombre,
+        correo: user.correo,
+        direccion: address.trim(),
+        items: cart.map((item) => ({
           productoId: Number(item.id),
           cantidad: Number(item.quantity),
         })),
       });
-      const order = {
-        ...receipt,
-        numero: String(receipt.id),
-        detalles: receipt.detalles.map((detail) => {
-          const item = cart.find((entry) => String(entry.id) === String(detail.productoId));
-          return {
-            ...detail,
-            imagen: item?.image || "",
-            talla: item?.size || "Única",
-          };
-        }),
-      };
-      const warnings = [];
-      try {
-        await refreshCollection("productos");
-      } catch {
-        warnings.push("La boleta se creó, pero no se pudo actualizar el catálogo.");
+      if (!payment?.url || !payment?.token) {
+        throw new Error("Transbank no devolvió los datos para iniciar el pago.");
       }
-      try {
-        clearCart();
-      } catch {
-        warnings.push("No se pudo vaciar el carrito guardado en este navegador.");
-      }
-      navigate(`/tienda/pago-correcto?id=${receipt.id}`, { replace: true, state: { order, cleanupWarning: warnings.join(" ") } });
+
+      const paymentForm = document.createElement("form");
+      paymentForm.method = "POST";
+      paymentForm.action = payment.url;
+      const tokenInput = document.createElement("input");
+      tokenInput.type = "hidden";
+      tokenInput.name = "token_ws";
+      tokenInput.value = payment.token;
+      paymentForm.appendChild(tokenInput);
+      document.body.appendChild(paymentForm);
+      paymentForm.submit();
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "No se pudo crear la boleta.");
-    } finally {
+      setError(requestError instanceof Error ? requestError.message : "No se pudo iniciar el pago.");
       setBusy(false);
     }
   }
@@ -74,11 +71,21 @@ export default function CheckoutPage() {
       ) : (
         <div className="checkout-layout">
           <form className="checkout-panel" onSubmit={handleSubmit}>
-            <p className="saved-data">Boleta para {user?.nombre} · {user?.correo}</p>
-            <p>El backend volverá a calcular los precios y verificará el stock disponible antes de confirmar.</p>
+            <p className="saved-data">Compra para {user?.nombre} · {user?.correo}</p>
+            <label className="form-field">
+              <span>Dirección de entrega</span>
+              <input
+                autoComplete="street-address"
+                required
+                maxLength={500}
+                value={address}
+                onChange={(event) => setAddress(event.target.value)}
+              />
+            </label>
+            <p>El total y el stock se validan en el servidor. Ingresarás los datos de pago directamente en Transbank; esta tienda no solicita ni almacena datos de tarjeta.</p>
             {error && <p className="form-error" role="alert">{error}</p>}
             <button className="store-button" type="submit" disabled={busy}>
-              {busy ? "Creando boleta..." : "Confirmar compra"}
+              {busy ? "Conectando con Transbank..." : "Pagar con Webpay"}
             </button>
           </form>
           <aside className="cart-summary checkout-summary">

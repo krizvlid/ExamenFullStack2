@@ -1,6 +1,7 @@
 package com.saked.tienda.controller;
 
 import com.saked.tienda.dto.AuthResponse;
+import com.saked.tienda.dto.GoogleLoginRequest;
 import com.saked.tienda.dto.LoginRequest;
 import com.saked.tienda.dto.RefreshRequest;
 import com.saked.tienda.dto.RegistroRequest;
@@ -40,6 +41,13 @@ public class AuthController {
     @Operation(summary = "Iniciar sesión")
     public AuthResponse iniciarSesion(@Valid @RequestBody LoginRequest request) {
         return service.iniciarSesion(request);
+    }
+
+    @PostMapping("/google")
+    @SecurityRequirements
+    @Operation(summary = "Registrarse o iniciar sesión con Google")
+    public AuthResponse iniciarConGoogle(@Valid @RequestBody GoogleLoginRequest request) {
+        return service.iniciarConGoogle(request.credential());
     }
 
     @PostMapping("/refresh")

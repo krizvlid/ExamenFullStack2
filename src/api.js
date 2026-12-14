@@ -3,6 +3,7 @@ const BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8081").
 const PUBLIC_AUTH_PATHS = new Set([
   "/api/v1/auth/register",
   "/api/v1/auth/login",
+  "/api/v1/auth/google",
   "/api/v1/auth/refresh",
 ]);
 const PUBLIC_API_REQUESTS = new Set([
@@ -14,7 +15,9 @@ const PUBLIC_API_REQUESTS = new Set([
 let refreshRequest = null;
 
 function isPublicRequest(method, path) {
-  return PUBLIC_AUTH_PATHS.has(path) || PUBLIC_API_REQUESTS.has(`${method} ${path}`);
+  return PUBLIC_AUTH_PATHS.has(path)
+    || PUBLIC_API_REQUESTS.has(`${method} ${path}`)
+    || (method === "GET" && path.startsWith("/api/v1/pagos/transbank/orden/"));
 }
 
 export class ApiError extends Error {

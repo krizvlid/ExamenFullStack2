@@ -85,6 +85,49 @@ Los correos son `admin@sake.test`, `vendedor@sake.test` y `cliente@sake.test`, c
 
 Las altas devuelven `201`, las eliminaciones `204` y las respuestas de error contienen estado, mensaje y detalles de validación. Las contraseñas se guardan usando BCrypt y nunca aparecen en las respuestas.
 
+## Pagos con Transbank Webpay Plus
+
+El checkout usa el SDK oficial de Transbank y parte en ambiente de integración. Al crear un pago, el backend obtiene el precio y el stock desde MySQL, reserva las unidades por 15 minutos, y redirige al comprador al formulario alojado por Transbank. La orden queda marcada como pagada solo después de validar la respuesta de Transbank. Si se cancela, se rechaza o vence, las unidades reservadas se liberan. Los datos de tarjeta no pasan por esta tienda ni se guardan en el navegador. El estado y el monto de una orden se pueden consultar en `GET /api/v1/pagos/transbank/orden/{buyOrder}`.
+
+El ambiente de pruebas usa por defecto las credenciales de integración públicas de Transbank. Para probar, inicia MySQL y el backend como se indica arriba, y ejecuta el frontend con `npm run dev`. El endpoint público para crear una transacción es `POST /api/v1/pagos/transbank`; el navegador es redirigido a Transbank y el retorno se procesa en `/api/v1/pagos/transbank/retorno`.
+
+Para producción, configura en el entorno del backend las credenciales entregadas por Transbank y URLs públicas HTTPS antes de iniciar la aplicación:
+
+```powershell
+$env:TRANSBANK_ENVIRONMENT = "production"
+$env:TRANSBANK_COMMERCE_CODE = "tu_codigo_de_comercio"
+$env:TRANSBANK_API_KEY = "tu_llave_privada"
+$env:TRANSBANK_RETURN_URL = "https://api.tudominio.cl/api/v1/pagos/transbank/retorno"
+$env:FRONTEND_URL = "https://www.tudominio.cl"
+```
+
+La llave de producción nunca debe exponerse al frontend ni guardarse en el repositorio. La URL de retorno debe ser accesible públicamente por el navegador del comprador; para desarrollo local, el valor predeterminado `http://localhost:8081` basta. Configura los datos reales del comercio y completa la validación comercial de Transbank antes de aceptar pagos reales.
+
 ## Modelo de datos
 
-El esquema contiene las tablas `usuario`, `categoria`, `producto`, `boleta`, `detalle_boleta` y `mensaje_contacto`. El hash y la expiración del refresh token se guardan en la tabla `usuario`. Los mensajes del formulario se conservan en `mensaje_contacto` y solo ADMIN puede consultarlos.
+El esquema contiene las tablas `usuario`, `categoria`, `producto`, `boleta`, `detalle_boleta`, `mensaje_contacto` y `pago_transbank`. El hash y la expiración del refresh token se guardan en la tabla `usuario`. Los mensajes del formulario se conservan en `mensaje_contacto` y solo ADMIN puede consultarlos. Las órdenes de Transbank guardan el hash del token y los datos necesarios para confirmar el pago, nunca el token de pago en claro.
+
+## Registro con Google y correo de compra
+
+El botón oficial de Google Identity Services del registro crea automáticamente una cuenta `CLIENTE` (o inicia sesión en la cuenta existente) usando solo credenciales de Google verificadas en el backend. Configura un cliente OAuth de tipo aplicación web en Google Cloud y autoriza el origen del frontend (`http://localhost:5173` en desarrollo). Define el mismo Client ID público en el backend y frontend:
+
+```powershell
+$env:GOOGLE_CLIENT_ID = "tu_client_id.apps.googleusercontent.com"
+$env:VITE_GOOGLE_CLIENT_ID = "tu_client_id.apps.googleusercontent.com"
+```
+
+Reinicia Vite después de definir `VITE_GOOGLE_CLIENT_ID`. En producción, agrega el dominio HTTPS real a los orígenes autorizados de Google. El Client ID no es una clave secreta; nunca pongas secretos OAuth en variables `VITE_*`.
+
+El correo de compra se envía al email asociado a la orden solo después de que Transbank confirme el pago y la transacción de base de datos haya sido confirmada. Configura un servidor SMTP (por ejemplo, las credenciales SMTP de tu proveedor de correo) en el entorno del backend:
+
+```powershell
+$env:SMTP_HOST = "smtp.tu-proveedor.cl"
+$env:SMTP_PORT = "587"
+$env:SMTP_USERNAME = "tu_usuario_smtp"
+$env:SMTP_PASSWORD = "tu_clave_smtp"
+$env:SMTP_FROM = "ventas@tudominio.cl"
+$env:SMTP_AUTH = "true"
+$env:SMTP_STARTTLS = "true"
+```
+
+Si SMTP no está configurado o el proveedor rechaza el envío, el pago permanece confirmado; el error se registra en el log del backend para que pueda investigarse. No guardes contraseñas de Google ni de SMTP en el repositorio.

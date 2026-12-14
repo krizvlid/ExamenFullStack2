@@ -9,10 +9,11 @@ const categoryAliases = {
   hombre: "hombre",
 };
 
-export default function CategoryCatalogPage() {
+export default function CategoryCatalogPage({ categoryId: fixedCategoryId }) {
   const { categoryId } = useParams();
   const { loading, error } = useStoreData();
-  const slug = categoryAliases[categoryId] || categoryId;
+  const requestedCategoryId = fixedCategoryId || categoryId;
+  const slug = categoryAliases[requestedCategoryId] || requestedCategoryId;
   const category = categories.filter(isStorefrontCategory).find((item) => item.slug === slug);
 
   if (loading && categories.length === 0) {

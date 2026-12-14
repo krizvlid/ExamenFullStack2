@@ -137,7 +137,7 @@ export function ReceiptPage() {
         <dt className="col-sm-4">Fecha</dt><dd className="col-sm-8">{order.creadoEn ? new Date(order.creadoEn).toLocaleString("es-CL") : "—"}</dd>
       </dl>
       <div className="table-responsive"><table className="table">
-        <thead><tr><th>Artículo</th><th>Talla</th><th>Cantidad</th><th>Precio</th></tr></thead>
+        <thead><tr><th>Artículo</th><th>Formato</th><th>Cantidad</th><th>Precio</th></tr></thead>
         <tbody>{(order.items || []).map((item, index) => <tr key={`${item.id}-${index}`}>
           <td>{item.name || item.nombre}</td><td>{item.size || item.talla || "Única"}</td>
           <td>{item.quantity || item.cantidad || 1}</td><td>{formatPrice(Number(item.price ?? item.precio ?? 0))}</td>
@@ -206,7 +206,7 @@ export function ProductAdminDetailPage() {
         <dt className="col-sm-3">Categoría</dt><dd className="col-sm-9">{productCategoryName(product)}</dd>
         <dt className="col-sm-3">Precio</dt><dd className="col-sm-9">{formatPrice(product.price)}</dd>
         <dt className="col-sm-3">Stock</dt><dd className="col-sm-9">{product.stock}</dd>
-        <dt className="col-sm-3">Tallas</dt><dd className="col-sm-9">{product.sizes.join(", ")}</dd>
+        <dt className="col-sm-3">Presentaciones</dt><dd className="col-sm-9">{product.sizes.join(", ")}</dd>
         <dt className="col-sm-3">Color</dt><dd className="col-sm-9">{product.color}</dd>
         <dt className="col-sm-3">Descripción</dt><dd className="col-sm-9">{product.description || "Sin descripción."}</dd>
       </dl>
@@ -275,7 +275,7 @@ export function ProductFormPage() {
       <div className="row">
         <div className="col-md-4 mb-3"><label className="form-label" htmlFor="product-stock">Stock</label><input className="form-control" id="product-stock" name="stock" type="number" min="0" step="1" defaultValue={product?.stock ?? 0} required /></div>
         <div className="col-md-4 mb-3"><label className="form-label" htmlFor="product-color">Color</label><input className="form-control" id="product-color" name="color" defaultValue={product?.color ?? ""} maxLength="80" /></div>
-        <div className="col-md-4 mb-3"><label className="form-label" htmlFor="product-sizes">Tallas (separadas por coma)</label><input className="form-control" id="product-sizes" name="sizes" defaultValue={product?.sizes?.join(", ") ?? "Única"} /></div>
+        <div className="col-md-4 mb-3"><label className="form-label" htmlFor="product-sizes">Volúmenes (separados por coma)</label><input className="form-control" id="product-sizes" name="sizes" defaultValue={product?.sizes?.join(", ") ?? "100 ml, 200 ml"} /></div>
       </div>
       <div className="mb-3"><label className="form-label" htmlFor="product-description">Descripción</label><textarea className="form-control" id="product-description" name="description" rows="4" maxLength="1000" defaultValue={product?.description ?? ""} /></div>
       <div className="mb-3"><label className="form-label" htmlFor="product-image">Imagen principal (en /Imagenes)</label><input className="form-control" id="product-image" name="image" defaultValue={product?.image ?? ""} placeholder="ejemplo.webp" required /><div className="form-text">Escribe el nombre de una imagen disponible en la carpeta Imagenes.</div></div>

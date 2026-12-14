@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import StoreLayout from "./components/layout/StoreLayout.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import ProductsPage from "./pages/ProductsPage.jsx";
 import CategoryCatalogPage from "./pages/CategoryCatalogPage.jsx";
+import MujerPage from "./pages/categorias/MujerPage.jsx";
+import HombrePage from "./pages/categorias/HombrePage.jsx";
+import NinoPage from "./pages/categorias/NinoPage.jsx";
 import ProductDetailPage from "./pages/ProductDetailPage.jsx";
 import CategoriesPage from "./pages/CategoriesPage.jsx";
 import OffersPage from "./pages/OffersPage.jsx";
@@ -56,6 +59,12 @@ export default function App() {
     <>
     {dataError && <div className="store-data-alert" role="alert"><p>{dataError}</p><button className="btn btn-outline-dark btn-sm" type="button" onClick={() => setDataError("")}>Cerrar</button></div>}
     <Routes>
+      <Route path="/Inicio.html" element={<Navigate to="/" replace />} />
+      <Route path="/SeccionMujer.html" element={<Navigate to="/tienda/productos?categoria=mujer" replace />} />
+      <Route path="/SeccionHombre.html" element={<Navigate to="/tienda/productos?categoria=hombre" replace />} />
+      <Route path="/SeccionNino.html" element={<Navigate to="/tienda/productos?categoria=ninos" replace />} />
+      <Route path="/SeccionAccesorios.html" element={<Navigate to="/tienda/productos" replace />} />
+      <Route path="/detalle-producto.html" element={<Navigate to="/tienda/productos" replace />} />
       <Route element={<AdminRoute />}>
         <Route path="admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboardPage />} />
@@ -82,6 +91,9 @@ export default function App() {
       <Route element={<StoreLayout />}>
         <Route index element={<HomePage />} />
         <Route path="tienda/productos" element={<ProductsPage />} />
+        <Route path="tienda/categoria/mujer" element={<MujerPage />} />
+        <Route path="tienda/categoria/hombre" element={<HombrePage />} />
+        <Route path="tienda/categoria/ninos" element={<NinoPage />} />
         <Route path="tienda/categoria/:categoryId" element={<CategoryCatalogPage />} />
         <Route path="tienda/detalle/:id" element={<ProductDetailPage />} />
         <Route path="tienda/categorias" element={<CategoriesPage />} />

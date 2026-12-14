@@ -1828,7 +1828,7 @@ a {
 }
 
 .color-label,
-.size-label {
+.volume-label {
   display: block;
   margin-bottom: 10px;
   font-size: .75rem;
@@ -1856,14 +1856,14 @@ a {
 .color-thumb:hover { border: 1.5px solid #000; }
 .color-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-.size-selector {
+.volume-selector {
   display: flex;
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  margin-bottom: 30px;
   border: 1px solid #e5e5e5;
 }
 
-.size-btn {
+.volume-btn {
   flex: 1;
   min-width: 40px;
   padding: 12px 0;
@@ -1876,9 +1876,8 @@ a {
   cursor: pointer;
 }
 
-.size-btn.active,
-.size-btn:hover { background: #000; color: #fff; }
-.size-guide-link { display: block; margin-bottom: 30px; color: #000; font-size: .65rem; letter-spacing: 1px; text-align: right; text-decoration: underline; text-transform: uppercase; }
+.volume-btn.active,
+.volume-btn:hover { background: #000; color: #fff; }
 .stock-panel { margin-bottom: 22px; }
 .stock-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
 .stock-label { font-size: .68rem; letter-spacing: 1px; }
@@ -2522,6 +2521,7 @@ body,
 .category-card > .perfume-artwork { position: absolute; z-index: -2; inset: 0; min-height: 100%; }
 .category-card__content strong { font-family: Georgia, serif; font-size: 2.2rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
 .category-card .store-text-link { color: #f1ddbd; }
+.perfume-home .home-category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding-top: 0; }
 .product-detail-container { margin-top: 78px; background: #f7f4ed; }
 .product-gallery { min-height: 580px; justify-content: center; padding: 55px; background: #e9e1d5; }
 .product-info-panel { background: #f7f4ed; }
@@ -2651,6 +2651,7 @@ body,
   .perfume-story__copy { padding: 50px 38px; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .premium-fragrance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .perfume-home .home-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 600px) {
@@ -2685,6 +2686,7 @@ body,
   .blog-grid,
   .split-grid,
   .team-grid { grid-template-columns: 1fr; }
+  .perfume-home .home-category-grid { grid-template-columns: 1fr; }
   .perfume-footer { grid-template-columns: 1fr; padding: 34px 22px 24px; }
   .perfume-footer nav { grid-column: 1; grid-row: auto; flex-wrap: wrap; gap: 14px 20px; margin-top: 10px; }
   .perfume-footer > small { grid-column: 1; margin-top: 17px; }

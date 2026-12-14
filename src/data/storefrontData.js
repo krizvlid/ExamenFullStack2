@@ -319,10 +319,6 @@ export function imageUrl(fileName) {
   return `/Imagenes/${imageName}`;
 }
 
-export function getProductSizes(product) {
-  return product.sizes?.length ? product.sizes : ["Única"];
-}
-
 export function getProductSizeStock(product) {
   return Number(product.stock) || 0;
 }

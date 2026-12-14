@@ -6,7 +6,6 @@ import {
   defaultProductDescription,
   defaultProductMaterials,
   getProductSizeStock,
-  getProductSizes,
   getProductStockCode,
   isStorefrontProduct,
   products,
@@ -18,8 +17,7 @@ export default function ProductDetailPage() {
   const { loading, error } = useStoreData();
   const { id } = useParams();
   const product = products.find((item) => isStorefrontProduct(item) && String(item.id) === id);
-  const sizes = product ? getProductSizes(product) : [];
-  const [selectedSize, setSelectedSize] = useState(sizes[0] ?? "");
+  const [selectedVolume, setSelectedVolume] = useState("100 ml");
   const [selectedColor, setSelectedColor] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [notice, setNotice] = useState("");
@@ -28,14 +26,6 @@ export default function ProductDetailPage() {
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [id]);
-
-  useEffect(() => {
-    if (sizes.length === 0) return;
-    if (!sizes.includes(selectedSize)) {
-      setSelectedSize(sizes[0]);
-      setQuantity(1);
-    }
-  }, [sizes, selectedSize]);
 
   if (!product) {
     if (loading) return <section className="page-shell" aria-live="polite">Cargando producto…</section>;
@@ -48,11 +38,11 @@ export default function ProductDetailPage() {
     ...(product.colorOptions ?? []),
   ];
   const activeColor = colorOptions[selectedColor] ?? colorOptions[0];
-  const stock = getProductSizeStock(product, selectedSize, activeColor.name);
+  const stock = getProductSizeStock(product, selectedVolume, activeColor.name);
 
   function addToCart() {
     try {
-      addItem({ ...product, image: activeColor.thumb || product.image }, selectedSize, quantity, activeColor.name);
+      addItem({ ...product, image: activeColor.thumb || product.image }, selectedVolume, quantity, activeColor.name);
       setNotice("Producto añadido a la cesta.");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "No se pudo añadir el producto.");
@@ -82,17 +72,14 @@ export default function ProductDetailPage() {
             </button>
           ))}
         </div>
-        <span className="size-label">TALLA:</span>
-        {sizes[0] !== "Única" && (
-          <div className="size-selector">
-            {sizes.map((size) => (
-              <button className={`size-btn${selectedSize === size ? " active" : ""}`} type="button" key={size} onClick={() => { setSelectedSize(size); setQuantity(1); setNotice(""); }}>
-                {size}
-              </button>
-            ))}
-          </div>
-        )}
-        <Link to="#size-guide" className="size-guide-link">Guía de tallas</Link>
+        <span className="volume-label">VOLUMEN:</span>
+        <div className="volume-selector">
+          {["100 ml", "200 ml"].map((volume) => (
+            <button className={`volume-btn${selectedVolume === volume ? " active" : ""}`} type="button" key={volume} onClick={() => { setSelectedVolume(volume); setQuantity(1); setNotice(""); }}>
+              {volume}
+            </button>
+          ))}
+        </div>
         <div className="stock-panel">
           <div className="stock-row"><span className="stock-label">CÓDIGO</span><span className="stock-value">{getProductStockCode(product)}</span></div>
           <div className="stock-row"><span className="stock-label">STOCK DISPONIBLE</span><span className="stock-value">{stock}</span></div>

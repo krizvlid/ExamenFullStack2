@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { useStoreData } from "../data/storefrontData.js";
+import CategoryCard from "../components/storefront/CategoryCard.jsx";
+import { categories, isStorefrontCategory, useStoreData } from "../data/storefrontData.js";
 
 const fragranceFamilies = [
   { number: "01", name: "Florales", notes: "Pétalos, luz suave y una elegancia que permanece." },
@@ -9,6 +10,7 @@ const fragranceFamilies = [
 
 export default function HomePage() {
   useStoreData();
+  const storefrontCategories = categories.filter(isStorefrontCategory);
   return (
     <div className="perfume-home">
       <section className="perfume-hero" aria-labelledby="hero-title">
@@ -33,6 +35,17 @@ export default function HomePage() {
         <span>Envíos a todo Chile</span><i aria-hidden="true">✳</i>
         <span>Tu próxima esencia favorita</span>
       </section>
+
+      {storefrontCategories.length > 0 && (
+        <section className="perfume-families" aria-labelledby="catalog-categories-title">
+          <header className="perfume-section-heading">
+            <div><span className="perfume-kicker">ELIGE TU COLECCIÓN</span><h2 id="catalog-categories-title">Descubre un aroma para ti.</h2></div>
+          </header>
+          <div className="category-grid home-category-grid">
+            {storefrontCategories.map((category) => <CategoryCard key={category.id} category={category} />)}
+          </div>
+        </section>
+      )}
 
       <section className="perfume-families" aria-labelledby="families-title">
         <header className="perfume-section-heading">

@@ -64,7 +64,7 @@ export function CartProvider({ children }) {
     if (!Number.isInteger(requested) || requested < 1) {
       throw new RangeError("La cantidad debe ser un entero mayor que cero.");
     }
-    if (!size) throw new RangeError("Selecciona una talla antes de añadir el producto.");
+    if (!size) throw new RangeError("Selecciona un volumen antes de añadir el producto.");
 
     const totalForProduct = cart
       .filter((item) => String(item.id) === String(product.id))

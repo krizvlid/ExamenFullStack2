@@ -43,12 +43,12 @@ La API escucha en `http://localhost:8081`. Documentación interactiva: `http://l
 
 Para detenerla, usa `Ctrl+C` en la misma terminal.
 
-## Catálogo de demostración opcional
+## Catálogo de demostración
 
-Desactivado por defecto. Para crear cuatro categorías y los 28 productos del catálogo original en una base vacía, configura antes de iniciar:
+Activado por defecto. Al iniciar, carga cuatro categorías y los 28 productos de demostración (incluidos sus nombres y notas aromáticas) y actualiza los registros que ya existan con el mismo SKU. Para desactivarlo, configura antes de iniciar:
 
 ```powershell
-$env:DEMO_CATALOG_ENABLED = "true"
+$env:DEMO_CATALOG_ENABLED = "false"
 ```
 
 Las imágenes deben existir en `..\Imagenes` al ejecutar desde `backend`. Puedes configurar otra carpeta con `DEMO_CATALOG_IMAGE_DIRECTORY`. El proceso valida cada nombre de archivo, incluyendo mayúsculas, y falla al iniciar si falta una imagen.

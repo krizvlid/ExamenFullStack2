@@ -22,18 +22,16 @@ la versión original en HTML, CSS y JavaScript como referencia visual.
 │   └── main.jsx               # Montaje de React
 ├── tests/                     # Pruebas y utilidades de test
 ├── Imagenes/                  # Imágenes usadas por ambas versiones
-├── css/                       # Estilos de la versión vanilla original
-├── js/                        # Scripts de la versión vanilla original
-├── Inicio.html, Login.html…   # Páginas vanilla originales (excepto index.html)
+├── css/                       # Estilos de páginas legacy
+├── js/                        # Scripts de páginas legacy
 ├── vite.config.js
 ├── karma.conf.cjs
 └── contexto.md                # Requisitos y contexto de la evaluación
 ```
 
-Los archivos HTML originales, `css/` y `js/` se mantienen en la raíz porque
-usan rutas relativas entre sí y son la referencia visual de la evaluación. No
-son páginas de entrada de la aplicación React. `index.html` sí es la entrada
-React que sirve Vite.
+`index.html` es la entrada de la tienda React que sirve Vite. Las antiguas
+páginas HTML de catálogos y detalle de ropa se eliminaron; las páginas HTML
+legacy restantes redirigen a sus equivalentes de la tienda de perfumes.
 
 ## Comandos
 

@@ -15,4 +15,12 @@ const copyStoreImages = {
 
 export default defineConfig({
   plugins: [react(), copyStoreImages],
+  server: {
+    proxy: {
+      "/api": {
+        target: "http://localhost:8081",
+        changeOrigin: true,
+      },
+    },
+  },
 });

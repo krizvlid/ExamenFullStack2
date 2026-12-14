@@ -13,15 +13,14 @@ API REST independiente del frontend. Este proyecto se puede publicar en un repos
 ## Requisitos
 
 - Java 17 en `PATH`.
-- MySQL 8 activo en `localhost:3306`.
+- MySQL 8 activo en `localhost:3307` (o Docker Desktop para iniciarlo con Compose).
 - PowerShell.
-- Variables de entorno `DB_USERNAME`, `DB_PASSWORD` y `JWT_SECRET`.
 
-La conexión apunta a `sake_tienda2`, creada automáticamente si MySQL permite `createDatabaseIfNotExist`. Hibernate mantiene las tablas con `spring.jpa.hibernate.ddl-auto=update`.
+La conexión apunta a `casa_neroli_perfumes`, creada automáticamente si MySQL permite `createDatabaseIfNotExist`. Es independiente de `sake_tienda2` (tienda de ropa). Hibernate mantiene las tablas con `spring.jpa.hibernate.ddl-auto=update`. Desde la raíz del proyecto, `.\iniciar-tienda.ps1` inicia MySQL en Docker y luego ejecuta el backend; para el uso local crea una clave JWT temporal en cada inicio.
 
 ## Variables de entorno
 
-Define las credenciales solo en el entorno, no en archivos del proyecto:
+El script de inicio asigna credenciales de demostración locales si no están definidas. Para usar otras credenciales, asígnalas en el entorno antes de iniciar:
 
 ```powershell
 $env:DB_USERNAME = "usuario_mysql"

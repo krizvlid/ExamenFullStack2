@@ -22,7 +22,7 @@ No se encontró un archivo ERS anterior en el repositorio. Por eso, esta actuali
 
 ### Arquitectura y tecnologías
 
-El sistema SAKE D. BINKS se compone de una aplicación frontend desarrollada con React y Vite y una API REST independiente desarrollada con Java 17 y Spring Boot 3.5.7. El frontend se ejecuta en `http://localhost:5173` y la API en `http://localhost:8081`. La API expone recursos JSON versionados bajo `/api/v1` y se conecta a MySQL 8 en la base `sake_tienda2`.
+El sistema SAKE D. BINKS se compone de una aplicación frontend desarrollada con React y Vite y una API REST independiente desarrollada con Java 17 y Spring Boot 3.5.7. El frontend se ejecuta en `http://localhost:5173` y la API en `http://localhost:8081`. La API expone recursos JSON versionados bajo `/api/v1` y se conecta a MySQL 8 en la base `casa_neroli_perfumes`, independiente de la base `sake_tienda2` de la tienda de ropa.
 
 La API implementa capas de controladores, servicios, repositorios, entidades y DTOs. Los controladores reciben solicitudes HTTP, los servicios aplican reglas de negocio y los repositorios acceden a MySQL mediante JPA. Swagger/OpenAPI documenta las operaciones en `/swagger-ui/index.html`.
 
@@ -38,7 +38,7 @@ La base de datos contiene exactamente cinco tablas:
 
 Las relaciones son: categoría 1 a N producto; usuario 1 a N boleta; boleta 1 a N detalle; y producto 1 a N detalle. Las galerías y tallas se almacenan como listas JSON en columnas de texto de producto. Las imágenes se mantienen como archivos en `Imagenes/` y la base guarda sus nombres. El hash del refresh token se guarda en `usuario`; no existe una tabla adicional de tokens.
 
-La aplicación crea `sake_tienda2` si no existe y Hibernate actualiza el esquema al iniciar. La carga del catálogo de demostración es opcional, se activa mediante `DEMO_CATALOG_ENABLED=true` y, si la base está vacía, crea cuatro categorías y 28 productos.
+La aplicación crea `casa_neroli_perfumes` si no existe y Hibernate actualiza el esquema al iniciar. La carga del catálogo de demostración es opcional, se activa mediante `DEMO_CATALOG_ENABLED=true` y crea cinco categorías y 30 productos de demostración.
 
 ### Requisitos funcionales: catálogo, administración y boletas
 

@@ -5,8 +5,10 @@ import {
   formatPrice,
   defaultProductDescription,
   defaultProductMaterials,
+  getStorefrontImage,
   getProductSizeStock,
   getProductStockCode,
+  imageUrl,
   isStorefrontProduct,
   products,
   useStoreData,
@@ -37,12 +39,13 @@ export default function ProductDetailPage() {
     { name: product.color || "Único", thumb: product.thumbImage || product.image, images: product.images },
     ...(product.colorOptions ?? []),
   ];
+  const productImage = getStorefrontImage(product);
   const activeColor = colorOptions[selectedColor] ?? colorOptions[0];
   const stock = getProductSizeStock(product, selectedVolume, activeColor.name);
 
   function addToCart() {
     try {
-      addItem({ ...product, image: activeColor.thumb || product.image }, selectedVolume, quantity, activeColor.name);
+      addItem({ ...product, image: productImage }, selectedVolume, quantity, activeColor.name);
       setNotice("Producto añadido a la cesta.");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "No se pudo añadir el producto.");
@@ -52,7 +55,9 @@ export default function ProductDetailPage() {
   return (
     <div className="product-detail-container">
       <div className="product-gallery" id="gallery-container">
-        <PerfumeArtwork name={product.name} variant={product.id} />
+        {productImage
+          ? <img src={imageUrl(productImage)} alt={`Perfume ${product.name}`} />
+          : <PerfumeArtwork name={product.name} variant={product.id} />}
       </div>
       <div className="product-info-panel">
         <h1 className="product-title">{product.stockName ?? product.name}</h1>

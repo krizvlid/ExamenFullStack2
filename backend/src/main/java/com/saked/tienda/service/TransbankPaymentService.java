@@ -6,6 +6,9 @@ import cl.transbank.webpay.exception.TransactionStatusException;
 import cl.transbank.webpay.webpayplus.WebpayPlus;
 import cl.transbank.webpay.webpayplus.responses.WebpayPlusTransactionCreateResponse;
 import cl.transbank.webpay.webpayplus.responses.WebpayPlusTransactionStatusResponse;
+import com.saked.tienda.entity.Boleta;
+import com.saked.tienda.entity.DetalleBoleta;
+import com.saked.tienda.entity.EstadoBoleta;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -13,14 +16,20 @@ import com.saked.tienda.dto.TransbankPaymentRequest;
 import com.saked.tienda.dto.TransbankPaymentResponse;
 import com.saked.tienda.dto.TransbankPaymentStatusResponse;
 import com.saked.tienda.entity.Producto;
+import com.saked.tienda.entity.Role;
 import com.saked.tienda.entity.TransbankPayment;
+import com.saked.tienda.entity.Usuario;
 import com.saked.tienda.exception.ApiException;
+import com.saked.tienda.repository.BoletaRepository;
 import com.saked.tienda.repository.ProductoRepository;
 import com.saked.tienda.repository.TransbankPaymentRepository;
+import com.saked.tienda.repository.UsuarioRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.context.event.EventListener;
 import org.springframework.http.HttpStatus;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -47,29 +56,39 @@ public class TransbankPaymentService {
     private static final TypeReference<List<PaymentLine>> PAYMENT_LINES_TYPE = new TypeReference<>() { };
 
     private final WebpayPlus.Transaction webpayTransaction;
+    private final BoletaRepository boletaRepository;
     private final ProductoRepository productoRepository;
     private final TransbankPaymentRepository paymentRepository;
+    private final UsuarioRepository usuarioRepository;
     private final ObjectMapper objectMapper;
     private final ApplicationEventPublisher eventPublisher;
     private final String returnUrl;
 
     public TransbankPaymentService(
             WebpayPlus.Transaction webpayTransaction,
+            BoletaRepository boletaRepository,
             ProductoRepository productoRepository,
             TransbankPaymentRepository paymentRepository,
+            UsuarioRepository usuarioRepository,
             ObjectMapper objectMapper,
             ApplicationEventPublisher eventPublisher,
             @Value("${app.transbank.return-url}") String returnUrl) {
         this.webpayTransaction = webpayTransaction;
+        this.boletaRepository = boletaRepository;
         this.productoRepository = productoRepository;
         this.paymentRepository = paymentRepository;
+        this.usuarioRepository = usuarioRepository;
         this.objectMapper = objectMapper;
         this.eventPublisher = eventPublisher;
         this.returnUrl = returnUrl;
     }
 
     @Transactional
-    public TransbankPaymentResponse iniciar(TransbankPaymentRequest request) {
+    public TransbankPaymentResponse iniciar(TransbankPaymentRequest request, Long usuarioId) {
+        Usuario usuario = usuarioRepository.findById(usuarioId)
+                .filter(account -> account.getRol() == Role.CLIENTE)
+                .orElseThrow(() -> new ApiException(HttpStatus.FORBIDDEN,
+                        "La compra requiere una cuenta de cliente válida."));
         Map<Long, Integer> quantitiesByProduct = new LinkedHashMap<>();
         for (TransbankPaymentRequest.Item item : request.items()) {
             try {
@@ -134,8 +153,9 @@ public class TransbankPaymentService {
         payment.setBuyOrder(buyOrder);
         payment.setSessionId(sessionId);
         payment.setTokenHash(hashToken(response.getToken()));
-        payment.setNombre(request.nombre().trim());
-        payment.setCorreo(request.correo().trim().toLowerCase());
+        payment.setUsuario(usuario);
+        payment.setNombre(usuario.getNombre());
+        payment.setCorreo(usuario.getCorreo().trim().toLowerCase());
         payment.setDireccion(request.direccion().trim());
         payment.setTotal(total);
         payment.setItemsJson(serializeLines(lines));
@@ -185,6 +205,18 @@ public class TransbankPaymentService {
             throw new ApiException(HttpStatus.BAD_GATEWAY, "No se pudo validar la respuesta del pago.");
         }
 
+        Usuario usuario = payment.getUsuario();
+        if (usuario == null) {
+            usuario = usuarioRepository.findByCorreoIgnoreCase(payment.getCorreo())
+                    .filter(account -> account.getRol() == Role.CLIENTE)
+                    .orElseThrow(() -> new ApiException(HttpStatus.CONFLICT,
+                            "No se encontró la cuenta asociada a esta compra."));
+        }
+        if (!guardarBoleta(payment, usuario)) {
+            throw new ApiException(HttpStatus.CONFLICT,
+                    "El pago fue autorizado, pero no se pudo generar la boleta. Conserva el comprobante y contacta a soporte.");
+        }
+        payment.setUsuario(usuario);
         payment.setEstado("PAGADO");
         List<PurchasePaidEvent.Item> purchasedItems = deserializeLines(payment.getItemsJson()).stream()
                 .map(line -> new PurchasePaidEvent.Item(
@@ -211,6 +243,30 @@ public class TransbankPaymentService {
         TransbankPayment payment = paymentRepository.findByBuyOrder(buyOrder)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "No se encontró la orden de pago."));
         return new TransbankPaymentStatusResponse(payment.getBuyOrder(), payment.getEstado(), payment.getTotal());
+    }
+
+    @EventListener(ApplicationReadyEvent.class)
+    @Transactional
+    public void recuperarComprasPagadasAnteriores() {
+        List<TransbankPayment> paidWithoutUser =
+                paymentRepository.findAllByEstadoAndUsuarioIsNull("PAGADO");
+        int recovered = 0;
+        for (TransbankPayment payment : paidWithoutUser) {
+            Usuario usuario = usuarioRepository.findByCorreoIgnoreCase(payment.getCorreo())
+                    .filter(account -> account.getRol() == Role.CLIENTE)
+                    .orElse(null);
+            if (usuario == null) {
+                LOGGER.warn("No se pudo asociar la orden pagada {} a una cuenta de cliente.", payment.getBuyOrder());
+                continue;
+            }
+            if (guardarBoleta(payment, usuario)) {
+                payment.setUsuario(usuario);
+                recovered++;
+            }
+        }
+        if (recovered > 0) {
+            LOGGER.info("Se recuperaron {} compras pagadas para el historial de clientes.", recovered);
+        }
     }
 
     @Scheduled(fixedDelay = 60_000)
@@ -244,6 +300,38 @@ public class TransbankPaymentService {
                             "No se puede restaurar stock de un producto eliminado."));
             product.setStock(Math.addExact(product.getStock(), line.cantidad()));
         }
+    }
+
+    private boolean guardarBoleta(TransbankPayment payment, Usuario usuario) {
+        if (boletaRepository.existsByNumeroPago(payment.getBuyOrder())) {
+            return true;
+        }
+
+        List<PaymentLine> lines = deserializeLines(payment.getItemsJson());
+        List<DetalleBoleta> details = new ArrayList<>();
+        for (PaymentLine line : lines) {
+            Producto product = productoRepository.findById(line.productoId()).orElse(null);
+            if (product == null) {
+                LOGGER.error("No se pudo crear la boleta de la orden {}: no existe el producto {}.",
+                        payment.getBuyOrder(), line.productoId());
+                return false;
+            }
+            DetalleBoleta detail = new DetalleBoleta();
+            detail.setProducto(product);
+            detail.setCantidad(line.cantidad());
+            detail.setPrecioUnitario(BigDecimal.valueOf(line.precioUnitario()));
+            detail.setSubtotal(BigDecimal.valueOf(line.subtotal()));
+            details.add(detail);
+        }
+
+        Boleta boleta = new Boleta();
+        boleta.setUsuario(usuario);
+        boleta.setNumeroPago(payment.getBuyOrder());
+        boleta.setTotal(BigDecimal.valueOf(payment.getTotal()));
+        boleta.setEstado(EstadoBoleta.EMITIDA);
+        boleta.reemplazarDetalles(details);
+        boletaRepository.save(boleta);
+        return true;
     }
 
     private String serializeLines(List<PaymentLine> lines) {

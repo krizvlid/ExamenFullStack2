@@ -319,6 +319,20 @@ export function imageUrl(fileName) {
   return `/Imagenes/${imageName}`;
 }
 
+export function getStorefrontImage(product) {
+  const image = product?.image || "";
+  if (!image) return "";
+
+  if (["hombre", "mujer", "ninos"].includes(product.categorySlug)) {
+    const filename = String(image).split(/[\\/]/).pop();
+    const prefix = { hombre: "h", mujer: "m", ninos: "n" }[product.categorySlug];
+    const lastImage = product.categorySlug === "ninos" ? 4 : 6;
+    return new RegExp(`^${prefix}[1-${lastImage}]\\.jpeg$`, "i").test(filename) ? image : "";
+  }
+  if (["mujer", "nino", "ninos"].includes(product.categorySlug)) return "";
+  return image;
+}
+
 export function getProductSizeStock(product) {
   return Number(product.stock) || 0;
 }

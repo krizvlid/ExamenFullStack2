@@ -8,11 +8,14 @@ import { CartProvider } from "../src/components/cart/CartContext.jsx";
 import StoreNavbar from "../src/components/layout/StoreNavbar.jsx";
 import ProtectedRoute from "../src/components/cart/ProtectedRoute.jsx";
 import StoreLayout from "../src/components/layout/StoreLayout.jsx";
+import ProductCard from "../src/components/storefront/ProductCard.jsx";
 import BlogDetailPage from "../src/pages/BlogDetailPage.jsx";
 import BlogsPage from "../src/pages/BlogsPage.jsx";
+import AboutPage from "../src/pages/AboutPage.jsx";
 import CheckoutPage from "../src/pages/CheckoutPage.jsx";
 import HomePage from "../src/pages/HomePage.jsx";
 import LoginPage from "../src/pages/LoginPage.jsx";
+import ProductDetailPage from "../src/pages/ProductDetailPage.jsx";
 import { cleanUp, render, setFieldValue, submit } from "./testHelpers.js";
 
 function response(status, payload) {
@@ -61,6 +64,51 @@ describe("notas olfativas de portada", () => {
   });
 });
 
+describe("fragancias hechas en casa", () => {
+  it("enlaza las creaciones disponibles a sus fichas de compra con el precio del catálogo", async () => {
+    spyOn(window, "fetch").and.callFake((url) => {
+      if (String(url).endsWith("/api/v1/productos")) {
+        return Promise.resolve(response(200, [
+          {
+            id: 29,
+            sku: "SKU-029",
+            nombre: "Atelier Néroli",
+            precio: 49990,
+            stock: 20,
+            imagenPrincipal: "house-atelier-neroli.jpeg",
+            categoriaNombre: "Hechas en casa",
+          },
+          {
+            id: 30,
+            sku: "SKU-030",
+            nombre: "L'Essence de Casa",
+            precio: 54990,
+            stock: 20,
+            imagenPrincipal: "house-essence-de-casa.jpeg",
+            categoriaNombre: "Hechas en casa",
+          },
+        ]));
+      }
+      if (String(url).endsWith("/api/v1/categorias")) return Promise.resolve(response(200, []));
+      throw new Error(`Petición inesperada: ${url}`);
+    });
+
+    const container = await render(<MemoryRouter><AboutPage /></MemoryRouter>);
+    const cards = Array.from(container.querySelectorAll(".premium-fragrance-card"));
+
+    expect(cards.length).toBe(2);
+    expect(cards.map((card) => card.querySelector(".premium-fragrance-card__buy").getAttribute("href"))).toEqual([
+      "/tienda/detalle/29",
+      "/tienda/detalle/30",
+    ]);
+    expect(cards.map((card) => card.querySelector(".premium-fragrance-card__price").textContent)).toEqual([
+      "49.990 CLP",
+      "54.990 CLP",
+    ]);
+    expect(container.textContent).not.toContain("sin precios ni venta");
+  });
+});
+
 describe("acceso a categorías de perfumes", () => {
   it("muestra accesos separados a Mujer, Hombre y Niño", async () => {
     spyOn(window, "fetch").and.resolveTo(response(200, []));
@@ -82,6 +130,153 @@ describe("acceso a categorías de perfumes", () => {
       "/tienda/categoria/hombre",
       "/tienda/categoria/ninos",
     ]);
+  });
+});
+
+describe("imágenes en la ficha de producto", () => {
+  async function renderProductDetail(categoryName, imageName, productName = "Brisa de Nerolí") {
+    spyOn(window, "fetch").and.callFake((url) => {
+      if (String(url).endsWith("/api/v1/productos")) {
+        return Promise.resolve(response(200, [{
+          id: 1,
+          sku: "SKU-001",
+          nombre: productName,
+          descripcion: "Fragancia de prueba",
+          precio: 29990,
+          stock: 20,
+          imagenPrincipal: imageName,
+          galeria: [imageName],
+          tallas: ["100 ml"],
+          color: "Cítrica",
+          categoriaId: 1,
+          categoriaNombre: categoryName,
+        }]));
+      }
+      if (String(url).endsWith("/api/v1/categorias")) return Promise.resolve(response(200, []));
+      throw new Error(`Petición inesperada: ${url}`);
+    });
+
+    return render(
+      <MemoryRouter initialEntries={["/tienda/detalle/1"]}>
+        <CartProvider>
+          <Routes><Route path="/tienda/detalle/:id" element={<ProductDetailPage />} /></Routes>
+        </CartProvider>
+      </MemoryRouter>,
+    );
+  }
+
+  it("reemplaza las fotos de ropa por ilustración de perfume en categorías de moda", async () => {
+    const container = await renderProductDetail("Hombre", "Polera1.webp");
+
+    expect(container.querySelector(".product-gallery img")).toBeNull();
+    expect(container.querySelector(".product-gallery .perfume-artwork")?.getAttribute("aria-label"))
+      .toContain("Brisa de Nerolí");
+  });
+
+  it("muestra la foto nueva de Hombre dentro de la ficha", async () => {
+    const container = await renderProductDetail("Hombre", "h1.jpeg");
+
+    expect(container.querySelector(".product-gallery img")?.getAttribute("src")).toBe("/Imagenes/h1.jpeg");
+  });
+
+  it("muestra la foto nueva de Mujer dentro de la ficha", async () => {
+    const container = await renderProductDetail("Mujer", "m1.jpeg", "Marea de Azahar");
+
+    expect(container.querySelector(".product-gallery img")?.getAttribute("src")).toBe("/Imagenes/m1.jpeg");
+  });
+
+  it("muestra la foto nueva de Niño dentro de la ficha", async () => {
+    const container = await renderProductDetail("Niños", "n1.jpeg", "Manzana de Colores");
+
+    expect(container.querySelector(".product-gallery img")?.getAttribute("src")).toBe("/Imagenes/n1.jpeg");
+  });
+
+  it("conserva la foto de una fragancia hecha en casa", async () => {
+    const container = await renderProductDetail("Hechas en casa", "house-atelier-neroli.jpeg");
+
+    expect(container.querySelector(".product-gallery img")?.getAttribute("src"))
+      .toBe("/Imagenes/house-atelier-neroli.jpeg");
+  });
+
+  it("muestra las fotos nuevas en las tarjetas de Hombre", async () => {
+    const container = await render(
+      <MemoryRouter>
+        <ProductCard product={{ id: 1, name: "Brisa de Nerolí", price: 29990, categorySlug: "hombre", image: "h1.jpeg" }} />
+      </MemoryRouter>,
+    );
+
+    expect(container.querySelector(".product-card__image img")?.getAttribute("src")).toBe("/Imagenes/h1.jpeg");
+  });
+
+  it("muestra las fotos nuevas en las tarjetas de Mujer", async () => {
+    const container = await render(
+      <MemoryRouter>
+        <ProductCard product={{ id: 12, name: "Marea de Azahar", price: 79990, categorySlug: "mujer", image: "m1.jpeg" }} />
+      </MemoryRouter>,
+    );
+
+    expect(container.querySelector(".product-card__image img")?.getAttribute("src")).toBe("/Imagenes/m1.jpeg");
+  });
+
+  it("muestra las fotos nuevas en las tarjetas de Niño", async () => {
+    const container = await render(
+      <MemoryRouter>
+        <ProductCard product={{ id: 21, name: "Manzana de Colores", price: 1, categorySlug: "ninos", image: "n1.jpeg" }} />
+      </MemoryRouter>,
+    );
+
+    expect(container.querySelector(".product-card__image img")?.getAttribute("src")).toBe("/Imagenes/n1.jpeg");
+  });
+});
+
+describe("inicio de sesión con Google", () => {
+  let previousGoogle;
+
+  beforeEach(() => {
+    previousGoogle = window.google;
+  });
+
+  afterEach(() => {
+    if (previousGoogle === undefined) {
+      delete window.google;
+    } else {
+      window.google = previousGoogle;
+    }
+  });
+
+  it("inicia sesión desde Google y vuelve a la ruta solicitada", async () => {
+    let googleCallback;
+    window.google = {
+      accounts: {
+        id: {
+          initialize: jasmine.createSpy("initialize").and.callFake(({ callback }) => {
+            googleCallback = callback;
+          }),
+          renderButton: jasmine.createSpy("renderButton"),
+        },
+      },
+    };
+    const fetchSpy = spyOn(window, "fetch").and.resolveTo(response(200, {
+      accessToken: "google-access",
+      refreshToken: "google-refresh",
+      usuario: testUser(),
+    }));
+
+    const container = await render(withAuth(
+      <Routes>
+        <Route path="/tienda/login" element={<LoginPage googleClientId="test-client-id" />} />
+        <Route path="/tienda/checkout" element={<p>Checkout CLIENTE</p>} />
+        <Route path="/" element={<p>Tienda</p>} />
+      </Routes>,
+      { pathname: "/tienda/login", state: { from: "/tienda/checkout" } },
+    ));
+
+    expect(window.google.accounts.id.renderButton).toHaveBeenCalled();
+    await act(async () => googleCallback({ credential: "google-id-token" }));
+
+    expect(String(fetchSpy.calls.mostRecent().args[0])).toBe("/api/v1/auth/google");
+    expect(JSON.parse(fetchSpy.calls.mostRecent().args[1].body)).toEqual({ credential: "google-id-token" });
+    expect(container.textContent).toContain("Checkout CLIENTE");
   });
 });
 
@@ -139,7 +334,7 @@ describe("autenticación y rutas por rol", () => {
     await submit(container.querySelector("form"));
 
     expect(fetchSpy).toHaveBeenCalledTimes(1);
-    expect(fetchSpy.calls.mostRecent().args[0]).toBe("http://localhost:8081/api/v1/auth/login");
+    expect(fetchSpy.calls.mostRecent().args[0]).toBe("/api/v1/auth/login");
     expect(JSON.parse(fetchSpy.calls.mostRecent().args[1].body)).toEqual({
       correo: "admin@sake.test",
       password: "Passw0rd!",
@@ -275,6 +470,16 @@ describe("cliente central del API", () => {
     const fetchSpy = spyOn(window, "fetch").and.resolveTo(response(200, { ok: true }));
 
     await api.get("/api/v1/boletas");
+
+    const headers = new Headers(fetchSpy.calls.mostRecent().args[1].headers);
+    expect(headers.get("Authorization")).toBe("Bearer access-current");
+  });
+
+  it("envía la sesión autenticada al iniciar un pago Webpay", async () => {
+    saveSession(session("CLIENTE", "access-current"));
+    const fetchSpy = spyOn(window, "fetch").and.resolveTo(response(201, { url: "https://webpay.example" }));
+
+    await api.post("/api/v1/pagos/transbank", { items: [] });
 
     const headers = new Headers(fetchSpy.calls.mostRecent().args[1].headers);
     expect(headers.get("Authorization")).toBe("Bearer access-current");

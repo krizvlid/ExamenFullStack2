@@ -330,7 +330,7 @@ Los estados existentes son `EMITIDA` y `ANULADA`. El checkout actual crea una bo
 
 ## 7. Modelo de base de datos
 
-La aplicación usa MySQL 8 y la base `sake_tienda2`, que se crea si no existe. Hibernate mantiene el esquema con `ddl-auto=update`. El modelo contiene exactamente estas cinco tablas:
+La aplicación usa MySQL 8 y la base `casa_neroli_perfumes`, que se crea si no existe y es independiente de la base `sake_tienda2` de la tienda de ropa. Hibernate mantiene el esquema con `ddl-auto=update`. El modelo contiene exactamente estas cinco tablas:
 
 | Tabla | Responsabilidad y campos principales |
 |---|---|

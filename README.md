@@ -43,6 +43,33 @@ npm run build
 npm run preview
 ```
 
+## Iniciar la tienda con MySQL en otra PC (Windows)
+
+Instala Java 17 y, en la otra PC, instala Docker Desktop o inicia MySQL 8 local
+en el puerto 3306. Desde PowerShell, en la carpeta del proyecto, ejecuta:
+
+```powershell
+.\iniciar-tienda.ps1
+```
+
+El script inicia MySQL 8 en Docker si Docker está disponible; si no, usa MySQL
+local en el puerto 3306. Crea/usa la base independiente
+`casa_neroli_perfumes` y luego arranca el backend. Al primer inicio se cargan
+las categorías y productos de demostración. Con Docker, la información persiste
+en el volumen `casa_neroli_perfumes_data`; `sake_tienda2` no se modifica.
+
+En otra terminal, inicia el frontend:
+
+```powershell
+npm install
+npm run dev
+```
+
+Para desarrollo local las credenciales de MySQL incluidas son solo valores de
+demostración. Configura credenciales propias mediante las variables de entorno
+`DB_USERNAME`, `DB_PASSWORD` y `MYSQL_ROOT_PASSWORD` antes de usarlo fuera de
+desarrollo.
+
 `dist/`, `coverage/`, `.vite/` y `node_modules/` son carpetas generadas o
 instaladas localmente; no contienen el código fuente que se debe editar.
 

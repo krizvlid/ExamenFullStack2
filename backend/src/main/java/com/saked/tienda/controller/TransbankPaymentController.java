@@ -4,11 +4,14 @@ import com.saked.tienda.dto.TransbankPaymentRequest;
 import com.saked.tienda.dto.TransbankPaymentResponse;
 import com.saked.tienda.dto.TransbankPaymentStatusResponse;
 import com.saked.tienda.exception.ApiException;
+import com.saked.tienda.security.JwtIdentity;
 import com.saked.tienda.service.TransbankPaymentService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -29,8 +32,10 @@ public class TransbankPaymentController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public TransbankPaymentResponse iniciar(@Valid @RequestBody TransbankPaymentRequest request) {
-        return service.iniciar(request);
+    public TransbankPaymentResponse iniciar(
+            @Valid @RequestBody TransbankPaymentRequest request,
+            @AuthenticationPrincipal Jwt jwt) {
+        return service.iniciar(request, JwtIdentity.userId(jwt));
     }
 
     @GetMapping("/orden/{buyOrder}")
@@ -38,30 +43,27 @@ public class TransbankPaymentController {
         return service.consultarEstado(buyOrder);
     }
 
-    @PostMapping("/retorno")
-    public ResponseEntity<Void> retornoAprobado(
-            @RequestParam(name = "token_ws", required = false) String token) {
-        if (token == null || token.isBlank()) {
-            return ResponseEntity.status(HttpStatus.SEE_OTHER).location(resultUrl(false, "error", null)).build();
+    @RequestMapping(value = "/retorno", method = {RequestMethod.GET, RequestMethod.POST})
+    public ResponseEntity<Void> retorno(
+            @RequestParam(name = "token_ws", required = false) String token,
+            @RequestParam(name = "TBK_TOKEN", required = false) String cancellationToken) {
+        if (token != null && !token.isBlank()) {
+            try {
+                TransbankPaymentService.PaymentResult result = service.confirmar(token);
+                return ResponseEntity.status(HttpStatus.SEE_OTHER)
+                        .location(resultUrl(result.paid(), result.paid() ? "approved" : "rejected", result.buyOrder()))
+                        .build();
+            } catch (ApiException exception) {
+                return ResponseEntity.status(HttpStatus.SEE_OTHER).location(resultUrl(false, "verification", null)).build();
+            }
         }
-        try {
-            TransbankPaymentService.PaymentResult result = service.confirmar(token);
-            return ResponseEntity.status(HttpStatus.SEE_OTHER)
-                    .location(resultUrl(result.paid(), result.paid() ? "approved" : "rejected", result.buyOrder()))
-                    .build();
-        } catch (ApiException exception) {
-            return ResponseEntity.status(HttpStatus.SEE_OTHER).location(resultUrl(false, "verification", null)).build();
-        }
-    }
 
-    @GetMapping("/retorno")
-    public ResponseEntity<Void> retornoCancelado(
-            @RequestParam(name = "TBK_TOKEN", required = false) String token) {
-        if (token == null || token.isBlank()) {
-            return ResponseEntity.status(HttpStatus.SEE_OTHER).location(resultUrl(false, "cancelled", null)).build();
+        if (cancellationToken == null || cancellationToken.isBlank()) {
+            return ResponseEntity.status(HttpStatus.SEE_OTHER).location(resultUrl(false, "timeout", null)).build();
         }
+
         try {
-            TransbankPaymentService.PaymentResult result = service.cancelar(token);
+            TransbankPaymentService.PaymentResult result = service.cancelar(cancellationToken);
             return ResponseEntity.status(HttpStatus.SEE_OTHER)
                     .location(resultUrl(result.paid(), result.paid() ? "approved" : "cancelled", result.buyOrder()))
                     .build();

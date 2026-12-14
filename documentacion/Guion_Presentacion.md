@@ -6,7 +6,7 @@
 
 ## 1. Backend y base de datos
 
-> “El backend está hecho con Java 17 y Spring Boot. Se organiza en controladores, servicios y repositorios: el controlador recibe la petición, el servicio aplica las reglas y el repositorio trabaja con MySQL. La base `sake_tienda2` tiene cinco tablas conectadas: usuarios, categorías, productos, boletas y detalles de boleta.”
+> “El backend está hecho con Java 17 y Spring Boot. Se organiza en controladores, servicios y repositorios: el controlador recibe la petición, el servicio aplica las reglas y el repositorio trabaja con MySQL. La base independiente `casa_neroli_perfumes` tiene cinco tablas conectadas: usuarios, categorías, productos, boletas y detalles de boleta.”
 
 Punto para explicar: el precio de la boleta se vuelve a leer de MySQL. El navegador no puede decidir el total.
 

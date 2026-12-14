@@ -47,7 +47,7 @@ public class GoogleIdentityVerifier {
                 name = email.substring(0, email.indexOf('@'));
             }
             return new GoogleIdentity(name, email);
-        } catch (IOException | GeneralSecurityException exception) {
+        } catch (IOException | GeneralSecurityException | IllegalArgumentException exception) {
             throw new ApiException(HttpStatus.UNAUTHORIZED, "No se pudo verificar la cuenta de Google.");
         }
     }

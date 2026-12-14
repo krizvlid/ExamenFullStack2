@@ -18,5 +18,7 @@ public interface TransbankPaymentRepository extends JpaRepository<TransbankPayme
 
     Optional<TransbankPayment> findByBuyOrder(String buyOrder);
 
+    List<TransbankPayment> findAllByEstadoAndUsuarioIsNull(String estado);
+
     List<TransbankPayment> findAllByEstadoAndExpiraEnBefore(String estado, LocalDateTime now);
 }

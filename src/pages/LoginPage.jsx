@@ -1,13 +1,29 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext.jsx";
+import GoogleSignInButton from "../components/auth/GoogleSignInButton.jsx";
 
-export default function LoginPage() {
+export default function LoginPage({ googleClientId } = {}) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const { signIn } = useAuth();
+  const { signIn, signInWithGoogle } = useAuth();
+
+  function navigateAfterSignIn(session) {
+    if (session.usuario.rol === "ADMIN" || session.usuario.rol === "VENDEDOR") {
+      navigate("/admin", { replace: true });
+      return;
+    }
+    const requestedPath = location.state?.from;
+    const returnTo = typeof requestedPath === "string"
+      && (requestedPath === "/tienda/checkout"
+        || requestedPath.startsWith("/tienda/pago-correcto")
+        || requestedPath.startsWith("/tienda/perfil"))
+      ? requestedPath
+      : "/";
+    navigate(returnTo, { replace: true });
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -19,20 +35,22 @@ export default function LoginPage() {
 
     try {
       const session = await signIn({ correo, password });
-      if (session.usuario.rol === "ADMIN" || session.usuario.rol === "VENDEDOR") {
-        navigate("/admin", { replace: true });
-        return;
-      }
-      const requestedPath = location.state?.from;
-      const returnTo = typeof requestedPath === "string"
-        && (requestedPath === "/tienda/checkout"
-          || requestedPath.startsWith("/tienda/pago-correcto")
-          || requestedPath.startsWith("/tienda/perfil"))
-        ? requestedPath
-        : "/";
-      navigate(returnTo, { replace: true });
+      navigateAfterSignIn(session);
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : "No se pudo iniciar sesión.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleGoogleSignIn(credential) {
+    setError("");
+    setBusy(true);
+    try {
+      const session = await signInWithGoogle(credential);
+      navigateAfterSignIn(session);
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "No se pudo iniciar sesión con Google.");
     } finally {
       setBusy(false);
     }
@@ -43,6 +61,17 @@ export default function LoginPage() {
       <div className="login-card">
         <h2>Casa Néroli</h2>
         {location.state?.sessionExpired && <p className="form-error" role="status">Tu sesión venció. Inicia sesión nuevamente.</p>}
+        <div className="google-signup">
+          <GoogleSignInButton
+            buttonText="signin_with"
+            onCredential={handleGoogleSignIn}
+            unavailableMessage="El inicio de sesión con Google no está disponible. Inténtalo más tarde o ingresa con tu correo."
+            width={320}
+            clientId={googleClientId}
+          />
+          <p className="login-links">Si aún no tienes cuenta, se creará al continuar.</p>
+          <p className="google-signup__divider"><span>o ingresa con tu correo</span></p>
+        </div>
         <form id="form-login" onSubmit={handleSubmit}>
           <div className="form-group"><label htmlFor="login-email">Correo electrónico</label><input id="login-email" name="email" type="email" placeholder="ejemplo@correo.cl" autoComplete="username" required /></div>
           <div className="form-group"><label htmlFor="login-password">Contraseña</label><input id="login-password" name="password" type="password" minLength="8" maxLength="72" placeholder="Ingresa tu contraseña" autoComplete="current-password" required /></div>

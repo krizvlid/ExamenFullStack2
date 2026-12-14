@@ -5,7 +5,7 @@ API REST independiente del frontend. Usa Java 17, Spring Boot, Gradle y MySQL 8.
 ## Requisitos
 
 - Java 17 instalado y disponible en `PATH`.
-- MySQL 8 funcionando en `localhost:3306`.
+- MySQL 8 funcionando en `localhost:3307` (por ejemplo, con `docker compose up -d db` desde la raíz del proyecto).
 - En PowerShell, definir las variables de entorno antes de iniciar la API:
 
 ```powershell
@@ -29,7 +29,7 @@ La clave debe mantenerse igual entre reinicios para que sigan vigentes los acces
 [Environment]::SetEnvironmentVariable("JWT_SECRET", $env:JWT_SECRET, "User")
 ```
 
-Abre una terminal nueva después de establecer una variable persistente. La conexión crea la base `sake_tienda2` si no existe; Hibernate crea y actualiza las tablas de esta etapa.
+Abre una terminal nueva después de establecer una variable persistente. La conexión crea la base `casa_neroli_perfumes` si no existe; está separada de `sake_tienda2`, usada por la tienda de ropa. Hibernate crea y actualiza las tablas de perfumería en la nueva base. Para iniciar la base y el backend juntos en Windows, ejecuta `.\iniciar-tienda.ps1` desde la raíz del proyecto.
 
 ## Ejecutar
 
@@ -45,7 +45,7 @@ Para detenerla, usa `Ctrl+C` en la misma terminal.
 
 ## Catálogo de demostración
 
-Activado por defecto. Al iniciar, carga cuatro categorías y los 28 productos de demostración (incluidos sus nombres y notas aromáticas) y actualiza los registros que ya existan con el mismo SKU. Para desactivarlo, configura antes de iniciar:
+Activado por defecto. Al iniciar, carga cinco categorías y los 30 productos de demostración (incluidos sus nombres y notas aromáticas) y actualiza los registros que ya existan con el mismo SKU. Para desactivarlo, configura antes de iniciar:
 
 ```powershell
 $env:DEMO_CATALOG_ENABLED = "false"

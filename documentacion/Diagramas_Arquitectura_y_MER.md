@@ -18,7 +18,7 @@ flowchart LR
     AUTH[AuthService<br/>login, registro y refresh]
     SVC[Servicios de negocio<br/>producto, categoría,<br/>usuario y boleta]
     REPO[Repositorios JPA]
-    DB[(MySQL 8<br/>sake_tienda2)]
+    DB[(MySQL 8<br/>casa_neroli_perfumes)]
 
     U --> UI
     UI --> STORE

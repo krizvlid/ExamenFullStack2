@@ -23,6 +23,9 @@ public class Boleta {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal total = BigDecimal.ZERO;
 
+    @Column(name = "numero_pago", unique = true, length = 26)
+    private String numeroPago;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private EstadoBoleta estado = EstadoBoleta.EMITIDA;
@@ -41,6 +44,8 @@ public class Boleta {
     public LocalDateTime getFecha() { return fecha; }
     public BigDecimal getTotal() { return total; }
     public void setTotal(BigDecimal total) { this.total = total; }
+    public String getNumeroPago() { return numeroPago; }
+    public void setNumeroPago(String numeroPago) { this.numeroPago = numeroPago; }
     public EstadoBoleta getEstado() { return estado; }
     public void setEstado(EstadoBoleta estado) { this.estado = estado; }
     public List<DetalleBoleta> getDetalles() { return detalles; }

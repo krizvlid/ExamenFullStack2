@@ -1,5 +1,6 @@
 const SESSION_KEY = "sake_auth";
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8081").replace(/\/+$/, "");
+const DEFAULT_BASE_URL = import.meta.env.DEV ? "" : "http://localhost:8081";
+const BASE_URL = (import.meta.env.VITE_API_BASE_URL || DEFAULT_BASE_URL).replace(/\/+$/, "");
 const PUBLIC_AUTH_PATHS = new Set([
   "/api/v1/auth/register",
   "/api/v1/auth/login",

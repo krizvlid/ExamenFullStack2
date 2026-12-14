@@ -9,7 +9,9 @@ export default function PaymentErrorPage() {
       ? "Transbank no aprobó el pago. Tu carrito sigue disponible para intentarlo nuevamente."
       : status === "verification"
         ? "No pudimos confirmar el resultado con Transbank. Revisa tu comprobante antes de volver a pagar."
-        : "La compra no se confirmó. Revisa tu carrito e inténtalo nuevamente.";
+        : status === "timeout"
+          ? "El tiempo para completar el pago venció. Tu carrito sigue disponible para intentarlo nuevamente."
+          : "La compra no se confirmó. Revisa tu carrito e inténtalo nuevamente.";
 
   return (
     <section className="page-shell payment-result">

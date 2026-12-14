@@ -14,61 +14,28 @@ La tienda y el backend se ejecutan localmente. El checkout crea una boleta en el
 
 - Windows con PowerShell.
 - Java 17.
-- MySQL 8 activo en `localhost:3306`.
+- Docker Desktop o MySQL 8 local activo en `localhost:3306`.
 - Node.js 18 o superior.
 - Google Chrome o Microsoft Edge para ejecutar Karma en modo headless.
-- Variables de entorno de conexión MySQL y una clave JWT. No guardarlas en archivos del proyecto.
 
 ## 3. Instalación e inicio
 
 ### 3.1 Preparar y ejecutar el backend
 
-Abre PowerShell, define las credenciales de MySQL y una clave JWT Base64 aleatoria de al menos 32 bytes. Ejemplo para generar una clave nueva:
+Desde PowerShell, en la carpeta raíz del proyecto, inicia la base y el backend:
 
 ```powershell
-$bytes = New-Object byte[] 32
-$rng = [Security.Cryptography.RandomNumberGenerator]::Create()
-$rng.GetBytes($bytes)
-$env:JWT_SECRET = [Convert]::ToBase64String($bytes)
-$rng.Dispose()
+.\iniciar-tienda.ps1
 ```
 
-Asigna las credenciales de tu instalación en esa misma terminal, sin incluirlas en archivos del proyecto:
-
-```powershell
-$env:DB_USERNAME = "tu_usuario_mysql"
-$env:DB_PASSWORD = "tu_contraseña_mysql"
-```
-
-La clave debe mantenerse igual entre reinicios. Para guardarla como variable de entorno del usuario de Windows (no en el repositorio):
-
-```powershell
-[Environment]::SetEnvironmentVariable("JWT_SECRET", $env:JWT_SECRET, "User")
-```
-
-Define `DB_USERNAME` y `DB_PASSWORD` en el entorno de la terminal. Después inicia el backend:
-
-```powershell
-Set-Location "C:\Proyectos FT2\EVA01\backend"
-.\gradlew.bat bootRun
-```
-
-La aplicación escucha en `http://localhost:8081` y crea la base `sake_tienda2` si no existe. Swagger está en `http://localhost:8081/swagger-ui/index.html`.
-
-Si quieres cargar el catálogo de demostración cuando aún no existen categorías ni productos, antes de ejecutar la API configura:
-
-```powershell
-$env:DEMO_CATALOG_ENABLED = "true"
-```
-
-La carga crea cuatro categorías y 28 productos. Las imágenes se leen desde `..\Imagenes` al ejecutar desde la carpeta `backend`.
+El script inicia MySQL en Docker si está disponible; si no, usa MySQL local en el puerto 3306. Usa la base independiente `casa_neroli_perfumes` y arranca el backend. El catálogo de demostración se carga al iniciar. Con Docker, los datos se conservan en el volumen `casa_neroli_perfumes_data`; no se modifica `sake_tienda2`. En un uso distinto al desarrollo, configura credenciales propias mediante variables de entorno antes de iniciar. Swagger está en `http://localhost:8081/swagger-ui/index.html`.
 
 ### 3.2 Preparar y ejecutar el frontend
 
 Abre otra terminal PowerShell:
 
 ```powershell
-Set-Location "C:\Proyectos FT2\EVA01"
+Set-Location "ruta\al\proyecto"
 npm.cmd install
 $env:VITE_API_BASE_URL = "http://localhost:8081"
 npm.cmd run dev

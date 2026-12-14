@@ -1,4 +1,4 @@
-import { imageUrl, isStorefrontCategory, isStorefrontProduct, limitCategoryProducts } from "../src/data/storefrontData.js";
+import { getStorefrontImage, imageUrl, isStorefrontCategory, isStorefrontProduct, limitCategoryProducts } from "../src/data/storefrontData.js";
 
 describe("cantidad de productos por familia", () => {
   const products = Array.from({ length: 10 }, (_, index) => ({ id: index + 1 }));
@@ -36,5 +36,26 @@ describe("rutas de imágenes", () => {
   it("devuelve una ruta vacía si no hay imagen", () => {
     expect(imageUrl("")).toBe("");
     expect(imageUrl(null)).toBe("");
+  });
+});
+
+describe("fotos de productos en la tienda", () => {
+  it("muestra solo las fotos nuevas aprobadas para Hombre, Mujer y Niños", () => {
+    expect(getStorefrontImage({ categorySlug: "hombre", image: "h1.jpeg" })).toBe("h1.jpeg");
+    expect(getStorefrontImage({ categorySlug: "hombre", image: "h6.jpeg" })).toBe("h6.jpeg");
+    expect(getStorefrontImage({ categorySlug: "hombre", image: "Polera1.webp" })).toBe("");
+    expect(getStorefrontImage({ categorySlug: "mujer", image: "m1.jpeg" })).toBe("m1.jpeg");
+    expect(getStorefrontImage({ categorySlug: "mujer", image: "m6.jpeg" })).toBe("m6.jpeg");
+    expect(getStorefrontImage({ categorySlug: "mujer", image: "vestidojaponm.jpg" })).toBe("");
+    expect(getStorefrontImage({ categorySlug: "ninos", image: "n1.jpeg" })).toBe("n1.jpeg");
+    expect(getStorefrontImage({ categorySlug: "ninos", image: "n4.jpeg" })).toBe("n4.jpeg");
+    expect(getStorefrontImage({ categorySlug: "ninos", image: "PoleraNino1.webp" })).toBe("");
+  });
+
+  it("sigue ocultando fotos de ropa y conserva las fotos de fragancias propias", () => {
+    expect(getStorefrontImage({ categorySlug: "mujer", image: "vestidojaponm.jpg" })).toBe("");
+    expect(getStorefrontImage({ categorySlug: "ninos", image: "PoleraNino1.webp" })).toBe("");
+    expect(getStorefrontImage({ categorySlug: "hechas-en-casa", image: "house-atelier-neroli.jpeg" }))
+      .toBe("house-atelier-neroli.jpeg");
   });
 });

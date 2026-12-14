@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Optional;
 
 public interface BoletaRepository extends JpaRepository<Boleta, Long> {
+    boolean existsByNumeroPago(String numeroPago);
+
     @Override
     @EntityGraph(attributePaths = {"usuario", "detalles", "detalles.producto"})
     List<Boleta> findAll();
